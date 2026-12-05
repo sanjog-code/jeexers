@@ -28,23 +28,23 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
   const [addedAnimation, setAddedAnimation] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
 
-  // Helper to determine the on-body editorial image for this item
+  // Helper to determine the on-body studio photo for this item
   const getLookbookImage = () => {
     const s = hoodie.series.toLowerCase();
     const id = hoodie.id.toLowerCase();
-    if (s.includes('piece') || id.includes('op')) {
-      return id.includes('straw') ? '/images/lookbook/model-05-night.jpg' : '/images/lookbook/model-01-shibuya.jpg';
-    }
     if (s.includes('jujutsu') || s.includes('jjk') || id.includes('jjk')) {
-      return '/images/lookbook/model-02-cowl.jpg';
-    }
-    if (s.includes('berserk') || id.includes('berserk') || id.includes('brs')) {
-      return '/images/lookbook/model-06-brutalist.jpg';
+      return id.includes('void') ? '/images/jjk-02-model.jpg' : '/images/jjk-01-back.jpg';
     }
     if (s.includes('dragon') || s.includes('dbs') || s.includes('dbz') || id.includes('dbz')) {
-      return '/images/lookbook/model-03-bone.jpg';
+      return id.includes('hakai') ? '/images/dbz-02-model.jpg' : '/images/dbz-01-model.jpg';
     }
-    return '/images/lookbook/model-04-cropped.jpg';
+    if (s.includes('berserk') || id.includes('berserk') || id.includes('brs')) {
+      return '/images/cst-02-model.jpg';
+    }
+    if (s.includes('piece') || id.includes('op')) {
+      return '/images/cst-01-model.jpg';
+    }
+    return '/images/jjk-01-model.jpg';
   };
 
   // Stock check for currently chosen color and size
@@ -177,21 +177,21 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
             {specimenMode === 'texture' && (
               <div className="w-full h-full relative group overflow-hidden">
                 <img
-                  src="/images/textures/cotton-loopback-macro.jpg"
-                  alt="Raw cotton loopback weave texture"
-                  className="w-full h-full object-cover object-center scale-110 group-hover:scale-125 transition-transform duration-700 ease-out"
+                  src="/images/jjk-01-front.jpg"
+                  alt="Heavyweight cotton fleece texture detail"
+                  className="w-full h-full object-cover object-center scale-150 group-hover:scale-175 transition-transform duration-700 ease-out"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-canvas)]/90 via-[var(--bg-canvas)]/20 to-transparent pointer-events-none" />
                 <div className="absolute bottom-4 left-4 right-4 text-[10px] font-mono tracking-widest text-[var(--text-secondary)] pointer-events-none">
                   <div className="flex items-center gap-1.5 text-[var(--accent)] font-bold uppercase mb-1">
                     <Sparkles className="w-3 h-3" />
-                    CROSS-KNIT LOOPBACK TERRY
+                    HEAVYWEIGHT COTTON FLEECE
                   </div>
                   <div className="text-[var(--text-primary)] text-xs font-semibold uppercase">
-                    500-THREAD RING-SPUN COTTON
+                    STRUCTURED GARMENT-WASHED FINISH
                   </div>
                   <div className="text-[9px] text-[var(--text-muted)] mt-1">
-                    Double-needle safety lockstitch · Low-tension knit · Zero pill fleece
+                    Double-needle safety lockstitch · Zero pill brushed interior
                   </div>
                 </div>
               </div>

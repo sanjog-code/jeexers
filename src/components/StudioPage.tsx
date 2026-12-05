@@ -77,40 +77,40 @@ export const StudioPage: React.FC<StudioPageProps> = ({ onNavigateToCustom }) =>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="group relative rounded-2xl overflow-hidden aspect-[16/10] border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
             <img
-              src="/images/textures/cotton-loopback-macro.jpg"
-              alt="Macro view of loopback cotton fleece"
-              className="w-full h-full object-cover object-center scale-105 group-hover:scale-110 transition-transform duration-700 ease-out"
+              src="/images/jjk-01-front.jpg"
+              alt="Heavyweight cotton fleece garment silhouette"
+              className="w-full h-full object-cover object-center scale-105 group-hover:scale-110 transition-transform duration-700 ease-out atelier-editorial-img"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-canvas)]/90 via-transparent to-black/20 pointer-events-none" />
             <div className="absolute bottom-4 left-4 right-4 pointer-events-none">
               <span className="text-[9px] font-mono text-[var(--accent)] font-semibold uppercase tracking-widest block">
-                TEXTILE WEAVE // CROSS-KNIT
+                CONSTRUCTION // GARMENT WASHED
               </span>
               <h4 className="text-xs font-mono font-bold uppercase text-[var(--text-primary)]">
-                HEAVYWEIGHT RING-SPUN LOOPBACK
+                HEAVYWEIGHT COTTON FLEECE
               </h4>
               <p className="text-[10px] text-[var(--text-secondary)] font-sans mt-0.5">
-                Dense interior loops wick moisture while preserving structured silhouette geometry without sagging.
+                Dense interior fleece preserves structured oversized geometry and double-layer hood volume.
               </p>
             </div>
           </div>
 
           <div className="group relative rounded-2xl overflow-hidden aspect-[16/10] border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
             <img
-              src="/images/textures/fabric-grain-detail.jpg"
-              alt="Discharge ink pigmentation detail"
-              className="w-full h-full object-cover object-center scale-105 group-hover:scale-110 transition-transform duration-700 ease-out"
+              src="/images/cst-01-model.jpg"
+              alt="Atelier ink pigmentation studio"
+              className="w-full h-full object-cover object-top scale-105 group-hover:scale-110 transition-transform duration-700 ease-out atelier-editorial-img"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-canvas)]/90 via-transparent to-black/20 pointer-events-none" />
             <div className="absolute bottom-4 left-4 right-4 pointer-events-none">
               <span className="text-[9px] font-mono text-[var(--accent)] font-semibold uppercase tracking-widest block">
-                PRINT FINISH // MOLECULAR BOND
+                PRINT FINISH // SOFT DISCHARGE
               </span>
               <h4 className="text-xs font-mono font-bold uppercase text-[var(--text-primary)]">
                 BREATHABLE DISCHARGE PIGMENTATION
               </h4>
               <p className="text-[10px] text-[var(--text-secondary)] font-sans mt-0.5">
-                Inks extract base cotton color and replace it with zero-hand soft pigments that age into vintage patina.
+                Original artwork binds directly with the cotton fibers without stiff plastic vinyl cracking.
               </p>
             </div>
           </div>
