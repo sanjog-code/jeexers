@@ -1087,16 +1087,24 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 >
                   <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-[var(--border-hairline)] pb-3">
                     <div className="flex items-center space-x-4">
-                      <div className="w-14 h-14 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-subtle)] flex items-center justify-center p-1 shrink-0">
-                        <ProceduralHoodie
-                          colorKey={item.defaultColor}
-                          graphicType={item.graphicType as any}
-                          customImage={item.customArtworkUrl}
-                          silhouette={item.silhouette || 'oversized'}
-                          view="back"
-                          size="100%"
-                          showBacklight={false}
-                        />
+                      <div className="w-14 h-14 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-subtle)] flex items-center justify-center overflow-hidden shrink-0">
+                        {item.backImage && !item.customArtworkUrl ? (
+                          <img
+                            src={item.backImage}
+                            alt={item.name}
+                            className="w-full h-full object-cover"
+                          />
+                        ) : (
+                          <ProceduralHoodie
+                            colorKey={item.defaultColor}
+                            graphicType={item.graphicType as any}
+                            customImage={item.customArtworkUrl}
+                            silhouette={item.silhouette || 'oversized'}
+                            view="back"
+                            size="100%"
+                            showBacklight={false}
+                          />
+                        )}
                       </div>
                       <div>
                         <div className="flex items-center gap-2">

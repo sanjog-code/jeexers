@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import type { HoodieItem } from '../data/products';
 import { HOODIE_COLLECTION } from '../data/products';
-import { ProceduralHoodie } from './ProceduralHoodie';
+import { HoodieMediaPreview } from './HoodieMediaPreview';
 import { ArrowUpRight } from 'lucide-react';
 
 interface CollectionsPageProps {
@@ -21,6 +21,7 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
   const jjkItems = products.filter((i) => i.series === 'JJK');
   const berserkItems = products.filter((i) => i.series === 'BERSERK');
   const dbsItems = products.filter((i) => i.series === 'DBS');
+  const customItems = products.filter((i) => i.series === 'CUSTOM' || i.series === 'BESPOKE');
 
   const categories = [
     {
@@ -51,6 +52,17 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
       items: dbsItems,
       desc: 'Primal aura manifestations, autonomous silver ki heat ripples, and spheres of total molecular destruction in rich violet discharge.',
     },
+    ...(customItems.length > 0
+      ? [
+          {
+            id: 'custom',
+            title: 'CUSTOM ATELIER — 1-OF-1 COMMISSIONS',
+            subtitle: 'BESPOKE ARCHIVAL PLACEMENTS & HAND-MIXED PIGMENTATION',
+            items: customItems,
+            desc: 'Client-commissioned archival garments engineered with tailored silhouettes, custom artwork, and high-density soft inks.',
+          },
+        ]
+      : []),
   ];
 
   const visibleCategories =
@@ -132,22 +144,26 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
                 className="group cursor-pointer flex flex-col items-center justify-center p-3 transition-all duration-500 text-left bg-transparent border-0 focus:outline-none"
               >
                 <div className="w-full aspect-square relative flex items-center justify-center">
-                  <div className="w-full h-full flex items-center justify-center transition-transform duration-700 group-hover:scale-108">
-                    <ProceduralHoodie
-                      colorKey={hoodie.defaultColor}
-                      graphicType={hoodie.graphicType}
+                  <div className="w-full h-full flex items-center justify-center">
+                    <HoodieMediaPreview
+                      hoodie={hoodie}
                       view="back"
                       size="92%"
                       showBacklight={true}
-                      hasFrontDesign={hoodie.hasFrontDesign}
+                      imgClassName="transition-transform duration-700 ease-out group-hover:scale-105"
                     />
                   </div>
 
-                  {hoodie.hasFrontDesign && (
-                    <span className="absolute top-2 left-2 text-[9px] font-mono tracking-wider uppercase px-2 py-0.5 rounded-full border border-[var(--border-subtle)] text-[var(--text-secondary)] bg-[var(--bg-canvas)]/80 backdrop-blur-sm">
-                      FRONT + BACK
+                  <div className="absolute top-2.5 left-2.5 z-10 flex flex-col gap-1 items-start pointer-events-none">
+                    <span className="text-[9px] font-mono tracking-wider uppercase px-2 py-0.5 rounded-full border border-[var(--border-subtle)] text-[var(--text-primary)] bg-[var(--bg-canvas)]/85 backdrop-blur-sm font-semibold">
+                      {hoodie.silhouette || 'OVERSIZED'}
                     </span>
-                  )}
+                    {hoodie.hasFrontDesign && (
+                      <span className="text-[8px] font-mono tracking-wider uppercase px-1.5 py-0.5 rounded-full border border-[var(--border-hairline)] text-[var(--text-secondary)] bg-[var(--bg-canvas)]/85 backdrop-blur-sm">
+                        FRONT + BACK
+                      </span>
+                    )}
+                  </div>
                 </div>
 
                 <div className="mt-4 text-center space-y-1 w-full">

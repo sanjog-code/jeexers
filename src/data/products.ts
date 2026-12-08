@@ -21,6 +21,7 @@ export interface HoodieItem {
   availableColors: string[];
   description?: string;
   hasFrontDesign?: boolean;
+  backImage?: string;
   customArtworkUrl?: string;
   silhouette?: HoodieSilhouette;
   tags?: string[];
@@ -69,6 +70,8 @@ export const HOODIE_COLLECTION: HoodieItem[] = [
     availableColors: ['onyx', 'charcoal', 'mud', 'crimson', 'bone'],
     description: 'Malevolent Shrine architectural torii bone lattice brush discharge on heavyweight cotton fleece.',
     hasFrontDesign: true,
+    silhouette: 'oversized',
+    backImage: '/images/products/jjk-01-back.jpg',
   },
   {
     id: 'jjk-02',
@@ -80,6 +83,8 @@ export const HOODIE_COLLECTION: HoodieItem[] = [
     availableColors: ['onyx', 'charcoal', 'bone', 'moss'],
     description: 'Limitless ocular singularity vortex discharge with negative space horizon.',
     hasFrontDesign: true,
+    silhouette: 'slimfit',
+    backImage: '/images/products/jjk-02-back.jpg',
   },
   {
     id: 'jjk-03',
@@ -91,6 +96,8 @@ export const HOODIE_COLLECTION: HoodieItem[] = [
     availableColors: ['crimson', 'onyx', 'mud'],
     description: 'Fuga thermal pyroclastic flame arrow brushwork spanning the spine and cowl.',
     hasFrontDesign: false,
+    silhouette: 'cropped',
+    backImage: '/images/products/jjk-03-back.jpg',
   },
   {
     id: 'jjk-04',
@@ -102,6 +109,8 @@ export const HOODIE_COLLECTION: HoodieItem[] = [
     availableColors: ['bone', 'onyx', 'charcoal'],
     description: 'Deep cobalt pigment spill with raw discharge edges on heavyweight cotton fleece.',
     hasFrontDesign: true,
+    silhouette: 'oversized',
+    backImage: '/images/products/jjk-04-back.jpg',
   },
 
   // 2. Berserk Eclipse Artifacts
@@ -115,6 +124,8 @@ export const HOODIE_COLLECTION: HoodieItem[] = [
     availableColors: ['crimson', 'onyx', 'mud', 'charcoal'],
     description: 'Brand of Sacrifice bleed sigil centered on the upper spine. Hand-mixed iron oxide.',
     hasFrontDesign: true,
+    silhouette: 'slimfit',
+    backImage: '/images/products/berserk-01-back.jpg',
   },
   {
     id: 'berserk-02',
@@ -126,6 +137,8 @@ export const HOODIE_COLLECTION: HoodieItem[] = [
     availableColors: ['onyx', 'mud', 'charcoal', 'bone'],
     description: 'Raw black iron monumental slab silhouette hand-stenciled with pumice wash.',
     hasFrontDesign: false,
+    silhouette: 'cropped',
+    backImage: '/images/products/berserk-02-back.jpg',
   },
   {
     id: 'berserk-03',
@@ -137,6 +150,8 @@ export const HOODIE_COLLECTION: HoodieItem[] = [
     availableColors: ['onyx', 'charcoal'],
     description: 'Ominous canine jaw helm geometry with blood-red eye slit brush calligraphy.',
     hasFrontDesign: true,
+    silhouette: 'oversized',
+    backImage: '/images/products/berserk-03-back.jpg',
   },
   {
     id: 'berserk-04',
@@ -148,6 +163,8 @@ export const HOODIE_COLLECTION: HoodieItem[] = [
     availableColors: ['charcoal', 'onyx', 'crimson'],
     description: 'Corrupted avian wings wrapped around the rib cage in cracked discharge ink.',
     hasFrontDesign: false,
+    silhouette: 'slimfit',
+    backImage: '/images/products/berserk-04-back.jpg',
   },
 
   // 3. Dragon Ball Super Series
@@ -161,6 +178,8 @@ export const HOODIE_COLLECTION: HoodieItem[] = [
     availableColors: ['bone', 'onyx', 'charcoal', 'moss'],
     description: 'Autonomous silver ki heat ripples radiating from the scapula to the shoulders.',
     hasFrontDesign: true,
+    silhouette: 'cropped',
+    backImage: '/images/products/dbs-01-back.jpg',
   },
   {
     id: 'dbs-02',
@@ -172,6 +191,8 @@ export const HOODIE_COLLECTION: HoodieItem[] = [
     availableColors: ['onyx', 'crimson', 'charcoal', 'bone'],
     description: 'Sphere of total molecular deletion in rich violet discharge and charcoal base.',
     hasFrontDesign: true,
+    silhouette: 'oversized',
+    backImage: '/images/products/dbs-02-back.jpg',
   },
   {
     id: 'dbs-03',
@@ -183,6 +204,8 @@ export const HOODIE_COLLECTION: HoodieItem[] = [
     availableColors: ['mud', 'onyx', 'crimson'],
     description: 'Battle damage kinetic energy arcs and Hakai flame aura across the drape.',
     hasFrontDesign: false,
+    silhouette: 'slimfit',
+    backImage: '/images/products/dbs-03-back.jpg',
   },
   {
     id: 'dbs-04',
@@ -194,6 +217,8 @@ export const HOODIE_COLLECTION: HoodieItem[] = [
     availableColors: ['crimson', 'bone', 'onyx'],
     description: 'Crimson deity solar flame strokes cured with high-density mineral wash.',
     hasFrontDesign: true,
+    silhouette: 'cropped',
+    backImage: '/images/products/dbs-04-back.jpg',
   },
 
   // 4. One Piece Archive (NEW)
@@ -207,6 +232,8 @@ export const HOODIE_COLLECTION: HoodieItem[] = [
     availableColors: ['bone', 'onyx', 'crimson', 'moss'],
     description: 'Drums of Liberation mythic cloud spiral sash with euphoric white sun aura.',
     hasFrontDesign: true,
+    silhouette: 'oversized',
+    backImage: '/images/products/op-01-back.jpg',
   },
   {
     id: 'op-02',
@@ -218,6 +245,8 @@ export const HOODIE_COLLECTION: HoodieItem[] = [
     availableColors: ['mud', 'onyx', 'bone', 'charcoal'],
     description: 'Minimalist red-ribbon woven straw crest with distressed crossed skull stencils.',
     hasFrontDesign: true,
+    silhouette: 'slimfit',
+    backImage: '/images/products/op-02-back.jpg',
   },
   {
     id: 'op-03',
@@ -229,6 +258,8 @@ export const HOODIE_COLLECTION: HoodieItem[] = [
     availableColors: ['onyx', 'charcoal', 'bone'],
     description: 'Surgeon of Death spatial spherical boundary matrix and nodachi strike lines.',
     hasFrontDesign: true,
+    silhouette: 'cropped',
+    backImage: '/images/products/op-03-back.jpg',
   },
   {
     id: 'op-04',
@@ -240,6 +271,8 @@ export const HOODIE_COLLECTION: HoodieItem[] = [
     availableColors: ['charcoal', 'bone', 'onyx'],
     description: 'Cartoon physics kinetic rubberized impact ripple discharge in pigment cream.',
     hasFrontDesign: false,
+    silhouette: 'oversized',
+    backImage: '/images/products/op-04-back.jpg',
   },
 
   // 5. Archival & Bespoke Artifacts
@@ -253,6 +286,8 @@ export const HOODIE_COLLECTION: HoodieItem[] = [
     availableColors: ['onyx', 'bone', 'crimson'],
     description: 'Complete bodily cursed tattoo iconography etched directly into heavyweight cotton fleece.',
     hasFrontDesign: true,
+    silhouette: 'slimfit',
+    backImage: '/images/products/arch-01-back.jpg',
   },
   {
     id: 'arch-02',
@@ -264,6 +299,8 @@ export const HOODIE_COLLECTION: HoodieItem[] = [
     availableColors: ['bone', 'charcoal', 'mud'],
     description: 'Thorny rose and skeletal equine crest stamped with oxidized graphite pigment.',
     hasFrontDesign: true,
+    silhouette: 'cropped',
+    backImage: '/images/products/arch-02-back.jpg',
   },
   {
     id: 'arch-03',
@@ -275,6 +312,8 @@ export const HOODIE_COLLECTION: HoodieItem[] = [
     availableColors: ['moss', 'onyx', 'bone'],
     description: 'Imperial emerald dragon scale brush strokes spiraling around the cowl hood.',
     hasFrontDesign: false,
+    silhouette: 'oversized',
+    backImage: '/images/products/arch-03-back.jpg',
   },
   {
     id: 'arch-04',
@@ -286,6 +325,8 @@ export const HOODIE_COLLECTION: HoodieItem[] = [
     availableColors: ['onyx', 'bone', 'mud', 'charcoal', 'moss', 'crimson'],
     description: 'Client commission crafted with custom artwork, placement and high-density soft inks.',
     hasFrontDesign: true,
+    silhouette: 'slimfit',
+    backImage: '/images/products/arch-04-back.jpg',
   },
 ];
 
@@ -303,18 +344,25 @@ export const getActiveCatalog = (): HoodieItem[] => {
     // fallback
   }
 
-  // Ensure all items have silhouette, tags and inventory initialized
-  return list.map((item, idx) => ({
-    ...item,
-    silhouette: item.silhouette || (idx % 3 === 0 ? 'oversized' : idx % 3 === 1 ? 'slimfit' : 'cropped'),
-    tags: item.tags || [
-      item.series.toLowerCase(),
-      item.name.toLowerCase().split(' ')[0],
-      idx % 3 === 0 ? 'oversized' : idx % 3 === 1 ? 'slimfit' : 'cropped',
-      item.hasFrontDesign ? 'dual-print' : 'back-print',
-    ],
-    inventory: item.inventory || createDefaultInventory(item.availableColors, 12),
-  }));
+  // Ensure all items have silhouette, backImage, tags and inventory initialized
+  return list.map((item, idx) => {
+    const baseItem = HOODIE_COLLECTION.find((h) => h.id === item.id);
+    return {
+      ...item,
+      backImage: item.backImage || baseItem?.backImage,
+      silhouette:
+        item.silhouette ||
+        baseItem?.silhouette ||
+        (idx % 3 === 0 ? 'oversized' : idx % 3 === 1 ? 'slimfit' : 'cropped'),
+      tags: item.tags || [
+        item.series.toLowerCase(),
+        item.name.toLowerCase().split(' ')[0],
+        idx % 3 === 0 ? 'oversized' : idx % 3 === 1 ? 'slimfit' : 'cropped',
+        item.hasFrontDesign ? 'dual-print' : 'back-print',
+      ],
+      inventory: item.inventory || createDefaultInventory(item.availableColors, 12),
+    };
+  });
 };
 
 export const saveActiveCatalog = (items: HoodieItem[]) => {

@@ -237,13 +237,21 @@ export const App: React.FC = () => {
           <div className="w-full h-full relative flex items-center justify-center">
             {/* Luminous Crimson Particle Aura */}
             <div className="absolute inset-0 rounded-full bg-red-600/40 blur-xl animate-pulse" />
-            <ProceduralHoodie
-              colorKey={flyingHoodie.color}
-              graphicType={flyingHoodie.hoodie.graphicType}
-              view="back"
-              size="100%"
-              showBacklight={false}
-            />
+            {flyingHoodie.hoodie.backImage && flyingHoodie.color === flyingHoodie.hoodie.defaultColor ? (
+              <img
+                src={flyingHoodie.hoodie.backImage}
+                alt={flyingHoodie.hoodie.name}
+                className="relative w-full h-full object-cover rounded-2xl shadow-2xl"
+              />
+            ) : (
+              <ProceduralHoodie
+                colorKey={flyingHoodie.color}
+                graphicType={flyingHoodie.hoodie.graphicType}
+                view="back"
+                size="100%"
+                showBacklight={false}
+              />
+            )}
           </div>
         </div>
       )}
@@ -287,6 +295,7 @@ export const App: React.FC = () => {
 
         {currentPage === 'detail' && selectedHoodie && (
           <ProductDetailPage
+            key={selectedHoodie.id}
             hoodie={selectedHoodie}
             onBack={() => setCurrentPage('store')}
             onAddToCart={(h, c, s, rect) => handleAddToCart(h, c, s, null, rect)}

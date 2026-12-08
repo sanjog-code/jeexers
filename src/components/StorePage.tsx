@@ -1,7 +1,8 @@
 import React, { useState, useMemo } from 'react';
 import type { HoodieItem } from '../data/products';
 import { HOODIE_COLLECTION } from '../data/products';
-import { ProceduralHoodie, HOODIE_COLORWAYS } from './ProceduralHoodie';
+import { HOODIE_COLORWAYS } from './ProceduralHoodie';
+import { HoodieMediaPreview } from './HoodieMediaPreview';
 import { SlidersHorizontal, Sparkles, Compass, Search, X, Tag, Layers } from 'lucide-react';
 
 interface StorePageProps {
@@ -274,27 +275,24 @@ export const StorePage: React.FC<StorePageProps> = ({
               >
                 {/* Silhouette Shape & Graphic View */}
                 <div className="w-full aspect-square relative flex items-center justify-center">
-                  <div className="w-full h-full flex items-center justify-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-108">
-                    <ProceduralHoodie
-                      colorKey={hoodie.defaultColor}
-                      graphicType={hoodie.graphicType as any}
-                      customImage={hoodie.customArtworkUrl}
-                      silhouette={hoodie.silhouette || 'oversized'}
-                      customPosition={hoodie.graphicPosition}
+                  <div className="w-full h-full flex items-center justify-center">
+                    <HoodieMediaPreview
+                      hoodie={hoodie}
                       view="back"
                       size="92%"
                       showBacklight={true}
-                      hasFrontDesign={hoodie.hasFrontDesign}
+                      priority={idx < 4}
+                      imgClassName="transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
                     />
                   </div>
 
                   {/* Top Badges: Silhouette + Dual-Sided */}
-                  <div className="absolute top-2 left-2 flex flex-col gap-1 items-start">
-                    <span className="text-[9px] font-mono tracking-wider uppercase px-2 py-0.5 rounded-full border border-[var(--border-subtle)] text-[var(--text-primary)] bg-[var(--bg-canvas)]/80 backdrop-blur-sm font-semibold">
+                  <div className="absolute top-2.5 left-2.5 z-10 flex flex-col gap-1 items-start pointer-events-none">
+                    <span className="text-[9px] font-mono tracking-wider uppercase px-2 py-0.5 rounded-full border border-[var(--border-subtle)] text-[var(--text-primary)] bg-[var(--bg-canvas)]/85 backdrop-blur-sm font-semibold">
                       {hoodie.silhouette || 'OVERSIZED'}
                     </span>
                     {hoodie.hasFrontDesign && (
-                      <span className="text-[8px] font-mono tracking-wider uppercase px-1.5 py-0.5 rounded-full border border-[var(--border-hairline)] text-[var(--text-secondary)] bg-[var(--bg-canvas)]/80 backdrop-blur-sm">
+                      <span className="text-[8px] font-mono tracking-wider uppercase px-1.5 py-0.5 rounded-full border border-[var(--border-hairline)] text-[var(--text-secondary)] bg-[var(--bg-canvas)]/85 backdrop-blur-sm">
                         FRONT + BACK
                       </span>
                     )}
@@ -335,17 +333,13 @@ export const StorePage: React.FC<StorePageProps> = ({
               onClick={() => onSelectHoodie(showcase)}
               className="cursor-pointer group flex flex-col sm:flex-row items-center p-6 sm:p-12 rounded-3xl border border-[var(--border-hairline)] hover:border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-elevated)] transition-all duration-500"
             >
-              <div className="w-full sm:w-1/2 aspect-square flex items-center justify-center transition-transform duration-700 ease-out group-hover:scale-105">
-                <ProceduralHoodie
-                  colorKey={showcase.defaultColor}
-                  graphicType={showcase.graphicType as any}
-                  customImage={showcase.customArtworkUrl}
-                  silhouette={showcase.silhouette || 'oversized'}
-                  customPosition={showcase.graphicPosition}
+              <div className="w-full sm:w-1/2 aspect-square flex items-center justify-center">
+                <HoodieMediaPreview
+                  hoodie={showcase}
                   view="back"
                   size="100%"
                   showBacklight={true}
-                  hasFrontDesign={showcase.hasFrontDesign}
+                  imgClassName="transition-transform duration-700 ease-out group-hover:scale-105"
                 />
               </div>
 
@@ -401,23 +395,26 @@ export const StorePage: React.FC<StorePageProps> = ({
                 aria-label={`Inspect ${hoodie.name}`}
               >
                 <div className="w-full aspect-square relative flex items-center justify-center">
-                  <div className="w-full h-full flex items-center justify-center transition-transform duration-700 group-hover:scale-108">
-                    <ProceduralHoodie
-                      colorKey={hoodie.defaultColor}
-                      graphicType={hoodie.graphicType as any}
-                      customImage={hoodie.customArtworkUrl}
-                      silhouette={hoodie.silhouette || 'oversized'}
-                      customPosition={hoodie.graphicPosition}
+                  <div className="w-full h-full flex items-center justify-center">
+                    <HoodieMediaPreview
+                      hoodie={hoodie}
                       view="back"
                       size="92%"
                       showBacklight={true}
-                      hasFrontDesign={hoodie.hasFrontDesign}
+                      imgClassName="transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
                     />
                   </div>
 
-                  <span className="absolute top-2 left-2 text-[9px] font-mono tracking-wider uppercase px-2 py-0.5 rounded-full border border-[var(--border-subtle)] text-[var(--text-primary)] bg-[var(--bg-canvas)]/80 backdrop-blur-sm font-semibold">
-                    {hoodie.silhouette || 'OVERSIZED'}
-                  </span>
+                  <div className="absolute top-2.5 left-2.5 z-10 flex flex-col gap-1 items-start pointer-events-none">
+                    <span className="text-[9px] font-mono tracking-wider uppercase px-2 py-0.5 rounded-full border border-[var(--border-subtle)] text-[var(--text-primary)] bg-[var(--bg-canvas)]/85 backdrop-blur-sm font-semibold">
+                      {hoodie.silhouette || 'OVERSIZED'}
+                    </span>
+                    {hoodie.hasFrontDesign && (
+                      <span className="text-[8px] font-mono tracking-wider uppercase px-1.5 py-0.5 rounded-full border border-[var(--border-hairline)] text-[var(--text-secondary)] bg-[var(--bg-canvas)]/85 backdrop-blur-sm">
+                        FRONT + BACK
+                      </span>
+                    )}
+                  </div>
                 </div>
 
                 <div className="mt-4 text-center space-y-1 w-full">

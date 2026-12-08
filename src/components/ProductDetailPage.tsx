@@ -20,10 +20,10 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
   onAddToCart,
 }) => {
   const [selectedColor, setSelectedColor] = useState<string>(hoodie.defaultColor);
-  const [selectedView, setSelectedView] = useState<'front' | 'back'>(
-    hoodie.hasFrontDesign ? 'back' : 'back'
+  const [selectedView, setSelectedView] = useState<'front' | 'back'>('back');
+  const [specimenMode, setSpecimenMode] = useState<'studio' | 'cad' | 'onbody' | 'texture'>(
+    hoodie.backImage ? 'studio' : 'cad'
   );
-  const [specimenMode, setSpecimenMode] = useState<'cad' | 'onbody' | 'texture'>('cad');
   const [selectedSize, setSelectedSize] = useState<'S' | 'M' | 'L' | 'XL' | 'XXL'>('L');
   const [addedAnimation, setAddedAnimation] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -33,15 +33,19 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
     const s = hoodie.series.toLowerCase();
     const id = hoodie.id.toLowerCase();
     if (s.includes('jujutsu') || s.includes('jjk') || id.includes('jjk')) {
-      return id.includes('void') ? '/images/jjk-02-model.jpg' : '/images/jjk-01-back.jpg';
+      if (id === 'jjk-02' || id.includes('void')) return '/images/jjk-02-model.jpg';
+      if (id === 'jjk-03' || id === 'arch-01') return '/images/jjk-03-model.jpg';
+      return '/images/jjk-01-model.jpg';
     }
     if (s.includes('dragon') || s.includes('dbs') || s.includes('dbz') || id.includes('dbz')) {
-      return id.includes('hakai') ? '/images/dbz-02-model.jpg' : '/images/dbz-01-model.jpg';
+      if (id === 'dbs-02' || id.includes('hakai')) return '/images/dbz-02-model.jpg';
+      if (id === 'dbs-03' || id === 'dbs-04') return '/images/dbz-03-model.jpg';
+      return '/images/dbz-01-model.jpg';
     }
-    if (s.includes('berserk') || id.includes('berserk') || id.includes('brs')) {
+    if (s.includes('berserk') || id.includes('berserk') || id.includes('brs') || id === 'arch-02') {
       return '/images/cst-02-model.jpg';
     }
-    if (s.includes('piece') || id.includes('op')) {
+    if (s.includes('piece') || id.includes('op') || s.includes('custom')) {
       return '/images/cst-01-model.jpg';
     }
     return '/images/jjk-01-model.jpg';
@@ -97,6 +101,19 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
               SPECIMEN VIEW
             </span>
             <div className="flex items-center space-x-1">
+              {hoodie.backImage && (
+                <button
+                  type="button"
+                  onClick={() => setSpecimenMode('studio')}
+                  className={`px-2.5 py-1 rounded transition-colors uppercase ${
+                    specimenMode === 'studio'
+                      ? 'bg-[var(--text-primary)] text-[var(--bg-canvas)] font-bold'
+                      : 'hover:text-[var(--text-primary)]'
+                  }`}
+                >
+                  STUDIO PHOTO
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => setSpecimenMode('cad')}
@@ -138,6 +155,26 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
             ref={stageRef}
             className="w-full max-w-lg aspect-square flex items-center justify-center transition-transform duration-700 ease-out relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)]/40 backdrop-blur-sm"
           >
+            {specimenMode === 'studio' && hoodie.backImage && (
+              <div className="w-full h-full relative group overflow-hidden">
+                <img
+                  src={hoodie.backImage}
+                  alt={`${hoodie.name} concrete flat-lay studio photo`}
+                  className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+                <div className="absolute bottom-3 left-3 right-3 flex justify-between items-center text-[9px] font-mono tracking-widest pointer-events-none">
+                  <span className="px-2.5 py-1 rounded-full bg-black/75 text-white border border-white/15 backdrop-blur-sm uppercase">
+                    STUDIO FLAT-LAY // {HOODIE_COLORWAYS[hoodie.defaultColor]?.name || hoodie.defaultColor}
+                  </span>
+                  {selectedColor !== hoodie.defaultColor && (
+                    <span className="px-2.5 py-1 rounded-full bg-amber-500/90 text-black font-bold uppercase">
+                      SELECT CAD FLAT FOR {selectedColor.toUpperCase()}
+                    </span>
+                  )}
+                </div>
+              </div>
+            )}
+
             {specimenMode === 'cad' && (
               <div className="w-full h-full flex items-center justify-center p-4">
                 <ProceduralHoodie
@@ -284,7 +321,14 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                   <button
                     key={colorKey}
                     type="button"
-                    onClick={() => setSelectedColor(colorKey)}
+                    onClick={() => {
+                      setSelectedColor(colorKey);
+                      if (colorKey !== hoodie.defaultColor && specimenMode === 'studio') {
+                        setSpecimenMode('cad');
+                      } else if (colorKey === hoodie.defaultColor && hoodie.backImage && specimenMode === 'cad') {
+                        setSpecimenMode('studio');
+                      }
+                    }}
                     aria-label={`Select ${colorObj?.name || colorKey} colorway`}
                     className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-all border border-[var(--border-subtle)] focus:outline-none ${
                       isSelected

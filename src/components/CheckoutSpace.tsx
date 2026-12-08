@@ -367,15 +367,23 @@ export const CheckoutSpace: React.FC<CheckoutSpaceProps> = ({
           <div className="space-y-4 max-h-80 overflow-y-auto pr-1">
             {cart.map((entry) => (
               <div key={entry.id} className="flex items-center space-x-3.5 pb-3 border-b border-[var(--border-hairline)]">
-                <div className="w-12 h-12 flex-shrink-0 relative flex items-center justify-center">
-                  <ProceduralHoodie
-                    colorKey={entry.color}
-                    graphicType={entry.hoodie.graphicType}
-                    view="back"
-                    folded={true}
-                    size="100%"
-                    showBacklight={false}
-                  />
+                <div className="w-12 h-12 flex-shrink-0 relative flex items-center justify-center overflow-hidden rounded-lg">
+                  {entry.hoodie.backImage && !entry.customImage && entry.color === entry.hoodie.defaultColor ? (
+                    <img
+                      src={entry.hoodie.backImage}
+                      alt={entry.hoodie.name}
+                      className="w-full h-full object-cover rounded-lg border border-[var(--border-hairline)]"
+                    />
+                  ) : (
+                    <ProceduralHoodie
+                      colorKey={entry.color}
+                      graphicType={entry.hoodie.graphicType}
+                      view="back"
+                      folded={true}
+                      size="100%"
+                      showBacklight={false}
+                    />
+                  )}
                 </div>
                 <div className="flex-1 min-w-0 text-xs font-mono">
                   <div className="font-bold text-[var(--text-primary)] uppercase truncate">

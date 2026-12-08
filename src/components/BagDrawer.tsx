@@ -170,15 +170,23 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
                   }`}
                 >
                   {/* Garment Preview Thumbnail */}
-                  <div className="w-14 h-14 flex-shrink-0 relative flex items-center justify-center">
-                    <ProceduralHoodie
-                      colorKey={item.color}
-                      graphicType={item.hoodie.graphicType}
-                      view="back"
-                      folded={true}
-                      size="100%"
-                      showBacklight={false}
-                    />
+                  <div className="w-14 h-14 flex-shrink-0 relative flex items-center justify-center overflow-hidden rounded-lg">
+                    {item.hoodie.backImage && !item.customImage && item.color === item.hoodie.defaultColor ? (
+                      <img
+                        src={item.hoodie.backImage}
+                        alt={item.hoodie.name}
+                        className="w-full h-full object-cover rounded-lg border border-[var(--border-hairline)]"
+                      />
+                    ) : (
+                      <ProceduralHoodie
+                        colorKey={item.color}
+                        graphicType={item.hoodie.graphicType}
+                        view="back"
+                        folded={true}
+                        size="100%"
+                        showBacklight={false}
+                      />
+                    )}
                   </div>
 
                   {/* Details */}

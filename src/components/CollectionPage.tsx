@@ -1,7 +1,7 @@
 import React from 'react';
 import type { HoodieItem } from '../data/products';
 import { HOODIE_COLLECTION } from '../data/products';
-import { ProceduralHoodie } from './ProceduralHoodie';
+import { HoodieMediaPreview } from './HoodieMediaPreview';
 
 interface CollectionPageProps {
   onSelectHoodie: (item: HoodieItem) => void;
@@ -22,13 +22,13 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({ onSelectHoodie }
           >
             {/* Pure Ambient Backlight Halo & Hoodie with subtle zoom on hover */}
             <div className="w-full aspect-square relative flex items-center justify-center">
-              <div className="w-full h-full flex items-center justify-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-108">
-                <ProceduralHoodie
-                  colorKey={hoodie.defaultColor}
-                  graphicType={hoodie.graphicType}
+              <div className="w-full h-full flex items-center justify-center">
+                <HoodieMediaPreview
+                  hoodie={hoodie}
                   view="back"
                   size="94%"
                   showBacklight={true}
+                  imgClassName="transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
                 />
               </div>
             </div>
