@@ -28,28 +28,21 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
   const [addedAnimation, setAddedAnimation] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
 
-  // Helper to determine the on-body studio photo for this item
+  // Helper to determine the on-body studio photo for this exact item
   const getLookbookImage = () => {
+    if (hoodie.modelImage) return hoodie.modelImage;
     const s = hoodie.series.toLowerCase();
     const id = hoodie.id.toLowerCase();
     if (s.includes('jujutsu') || s.includes('jjk') || id.includes('jjk')) {
-      if (id === 'jjk-02' || id.includes('void')) return '/images/jjk-02-model.jpg';
-      if (id === 'jjk-03' || id === 'arch-01') return '/images/jjk-03-model.jpg';
-      return '/images/jjk-01-model.jpg';
+      return `/images/products/${id}-model.jpg`;
     }
-    if (s.includes('dragon') || s.includes('dbs') || s.includes('dbz') || id.includes('dbz')) {
-      if (id === 'dbs-02' || id.includes('hakai')) return '/images/dbz-02-model.jpg';
-      if (id === 'dbs-03' || id === 'dbs-04') return '/images/dbz-03-model.jpg';
-      return '/images/dbz-01-model.jpg';
-    }
-    if (s.includes('berserk') || id.includes('berserk') || id.includes('brs') || id === 'arch-02') {
-      return '/images/cst-02-model.jpg';
-    }
-    if (s.includes('piece') || id.includes('op') || s.includes('custom')) {
-      return '/images/cst-01-model.jpg';
-    }
-    return '/images/jjk-01-model.jpg';
+    return '/images/products/jjk-01-model.jpg';
   };
+
+  const activeStudioSrc =
+    selectedView === 'front'
+      ? hoodie.frontImage || hoodie.backImage
+      : hoodie.backImage;
 
   // Stock check for currently chosen color and size
   const stock = hoodie.inventory?.[selectedColor]?.[selectedSize] ?? 12;
@@ -155,16 +148,16 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
             ref={stageRef}
             className="w-full max-w-lg aspect-square flex items-center justify-center transition-transform duration-700 ease-out relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)]/40 backdrop-blur-sm"
           >
-            {specimenMode === 'studio' && hoodie.backImage && (
+            {specimenMode === 'studio' && activeStudioSrc && (
               <div className="w-full h-full relative group overflow-hidden">
                 <img
-                  src={hoodie.backImage}
-                  alt={`${hoodie.name} concrete flat-lay studio photo`}
+                  src={activeStudioSrc}
+                  alt={`${hoodie.name} ${selectedView} concrete flat-lay studio photo`}
                   className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                 />
                 <div className="absolute bottom-3 left-3 right-3 flex justify-between items-center text-[9px] font-mono tracking-widest pointer-events-none">
                   <span className="px-2.5 py-1 rounded-full bg-black/75 text-white border border-white/15 backdrop-blur-sm uppercase">
-                    STUDIO FLAT-LAY // {HOODIE_COLORWAYS[hoodie.defaultColor]?.name || hoodie.defaultColor}
+                    STUDIO FLAT-LAY // {selectedView.toUpperCase()} • {HOODIE_COLORWAYS[hoodie.defaultColor]?.name || hoodie.defaultColor}
                   </span>
                   {selectedColor !== hoodie.defaultColor && (
                     <span className="px-2.5 py-1 rounded-full bg-amber-500/90 text-black font-bold uppercase">
@@ -196,16 +189,16 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                 <img
                   src={getLookbookImage()}
                   alt={`${hoodie.name} on-body editorial`}
-                  className="w-full h-full object-cover object-center atelier-editorial-img"
+                  className="w-full h-full object-cover object-top"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-canvas)]/90 via-transparent to-black/30 pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-canvas)]/80 via-transparent to-black/20 pointer-events-none" />
                 <div className="absolute bottom-4 left-4 right-4 flex justify-between items-end text-[10px] font-mono tracking-widest text-[var(--text-muted)] pointer-events-none">
                   <div>
-                    <span className="text-[var(--accent)] font-semibold uppercase">ARCHIVAL EDITORIAL</span>
-                    <div className="text-[var(--text-primary)] font-bold uppercase">{hoodie.series} // SPECIMEN 01</div>
+                    <span className="text-[var(--accent)] font-semibold uppercase">ON-BODY LOOKBOOK</span>
+                    <div className="text-[var(--text-primary)] font-bold uppercase">{hoodie.series} // {hoodie.name}</div>
                   </div>
-                  <span className="px-2 py-0.5 rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/60 backdrop-blur-sm text-[var(--text-secondary)]">
-                    35MM FILM
+                  <span className="px-2 py-0.5 rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/75 backdrop-blur-sm text-[var(--text-secondary)]">
+                    {HOODIE_COLORWAYS[hoodie.defaultColor]?.name || hoodie.defaultColor}
                   </span>
                 </div>
               </div>
@@ -214,7 +207,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
             {specimenMode === 'texture' && (
               <div className="w-full h-full relative group overflow-hidden">
                 <img
-                  src="/images/jjk-01-front.jpg"
+                  src={hoodie.frontImage || '/images/jjk-01-front.jpg'}
                   alt="Heavyweight cotton fleece texture detail"
                   className="w-full h-full object-cover object-center scale-150 group-hover:scale-175 transition-transform duration-700 ease-out"
                 />
@@ -235,8 +228,8 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
             )}
           </div>
 
-          {/* Perspective View Switcher (Only active when in CAD flat view) */}
-          {specimenMode === 'cad' ? (
+          {/* Perspective View Switcher (Active in STUDIO PHOTO and CAD FLAT views) */}
+          {specimenMode === 'studio' || specimenMode === 'cad' ? (
             <div className="mt-6 sm:mt-8 flex items-center space-x-3 font-mono text-xs tracking-[0.2em]">
               <button
                 type="button"
@@ -259,7 +252,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                 }`}
               >
                 <RotateCw className="w-3 h-3" />
-                <span>FRONT SILHOUETTE {hoodie.hasFrontDesign ? '(CHEST EMBLEM)' : ''}</span>
+                <span>FRONT VIEW {hoodie.hasFrontDesign ? '(CHEST EMBLEM)' : '(CLEAN)'}</span>
               </button>
             </div>
           ) : (

@@ -5,7 +5,7 @@ import { ProceduralHoodie } from './ProceduralHoodie';
 interface HoodieMediaPreviewProps {
   hoodie: HoodieItem;
   colorKey?: string;
-  view?: 'front' | 'back';
+  view?: 'front' | 'back' | 'model';
   size?: number | string;
   className?: string;
   imgClassName?: string;
@@ -14,8 +14,8 @@ interface HoodieMediaPreviewProps {
 }
 
 /**
- * Renders the real concrete flat-lay product photography when available,
- * falling back to ProceduralHoodie for bespoke/custom-uploaded pieces.
+ * Renders the real concrete flat-lay / model studio photography when available,
+ * falling back to ProceduralHoodie for bespoke/custom-uploaded pieces or alternate colorways.
  */
 export const HoodieMediaPreview: React.FC<HoodieMediaPreviewProps> = ({
   hoodie,
@@ -27,20 +27,24 @@ export const HoodieMediaPreview: React.FC<HoodieMediaPreviewProps> = ({
   showBacklight = true,
   priority = false,
 }) => {
-  const useStudioPhoto =
-    Boolean(hoodie.backImage) &&
-    !hoodie.customArtworkUrl &&
-    view === 'back' &&
-    (!colorKey || colorKey === hoodie.defaultColor);
+  const isDefaultColor = !colorKey || colorKey === hoodie.defaultColor;
+  const studioSrc =
+    view === 'front'
+      ? hoodie.frontImage
+      : view === 'model'
+      ? hoodie.modelImage
+      : hoodie.backImage;
 
-  if (useStudioPhoto && hoodie.backImage) {
+  const useStudioPhoto = Boolean(studioSrc) && !hoodie.customArtworkUrl && isDefaultColor;
+
+  if (useStudioPhoto && studioSrc) {
     return (
       <div
         className={`relative w-full h-full overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] ${className}`}
       >
         <img
-          src={hoodie.backImage}
-          alt={`${hoodie.series} ${hoodie.name} back flat-lay`}
+          src={studioSrc}
+          alt={`${hoodie.series} ${hoodie.name} ${view} view`}
           loading={priority ? 'eager' : 'lazy'}
           decoding="async"
           className={`w-full h-full object-cover object-center ${imgClassName}`}
@@ -56,7 +60,7 @@ export const HoodieMediaPreview: React.FC<HoodieMediaPreviewProps> = ({
       customImage={hoodie.customArtworkUrl}
       silhouette={hoodie.silhouette || 'oversized'}
       customPosition={hoodie.graphicPosition}
-      view={view}
+      view={view === 'front' ? 'front' : 'back'}
       size={size}
       className={className}
       showBacklight={showBacklight}

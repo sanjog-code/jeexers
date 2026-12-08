@@ -77,7 +77,7 @@ export const StudioPage: React.FC<StudioPageProps> = ({ onNavigateToCustom }) =>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="group relative rounded-2xl overflow-hidden aspect-[16/10] border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
             <img
-              src="/images/jjk-01-front.jpg"
+              src="/images/products/jjk-01-front.jpg"
               alt="Heavyweight cotton fleece garment silhouette"
               className="w-full h-full object-cover object-center scale-105 group-hover:scale-110 transition-transform duration-700 ease-out atelier-editorial-img"
             />
@@ -97,7 +97,7 @@ export const StudioPage: React.FC<StudioPageProps> = ({ onNavigateToCustom }) =>
 
           <div className="group relative rounded-2xl overflow-hidden aspect-[16/10] border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
             <img
-              src="/images/cst-01-model.jpg"
+              src="/images/products/arch-04-model.jpg"
               alt="Atelier ink pigmentation studio"
               className="w-full h-full object-cover object-top scale-105 group-hover:scale-110 transition-transform duration-700 ease-out atelier-editorial-img"
             />
