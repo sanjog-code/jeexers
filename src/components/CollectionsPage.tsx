@@ -141,32 +141,23 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
                 key={hoodie.id}
                 type="button"
                 onClick={() => onSelectHoodie(hoodie)}
-                className="group cursor-pointer flex flex-col items-center justify-center p-3 transition-all duration-500 text-left bg-transparent border-0 focus:outline-none"
+                className="group cursor-pointer flex flex-col items-center p-2 transition-colors duration-200 text-left bg-transparent border-0 rounded-2xl"
               >
-                <div className="w-full aspect-square relative flex items-center justify-center">
-                  <div className="w-full h-full flex items-center justify-center">
-                    <HoodieMediaPreview
-                      hoodie={hoodie}
-                      view="back"
-                      size="92%"
-                      showBacklight={true}
-                      imgClassName="transition-transform duration-700 ease-out group-hover:scale-105"
-                    />
-                  </div>
-
-                  <div className="absolute top-2.5 left-2.5 z-10 flex flex-col gap-1 items-start pointer-events-none">
-                    <span className="text-[9px] font-mono tracking-wider uppercase px-2 py-0.5 rounded-full border border-[var(--border-subtle)] text-[var(--text-primary)] bg-[var(--bg-canvas)]/85 backdrop-blur-sm font-semibold">
-                      {hoodie.silhouette || 'OVERSIZED'}
-                    </span>
-                    {hoodie.hasFrontDesign && (
-                      <span className="text-[8px] font-mono tracking-wider uppercase px-1.5 py-0.5 rounded-full border border-[var(--border-hairline)] text-[var(--text-secondary)] bg-[var(--bg-canvas)]/85 backdrop-blur-sm">
-                        FRONT + BACK
-                      </span>
-                    )}
-                  </div>
+                <div className="w-full aspect-square relative flex items-center justify-center overflow-hidden rounded-2xl">
+                  <HoodieMediaPreview
+                    hoodie={hoodie}
+                    view="back"
+                    size="92%"
+                    showBacklight={true}
+                    imgClassName="transition-opacity duration-300 group-hover:opacity-95"
+                  />
                 </div>
 
                 <div className="mt-4 text-center space-y-1 w-full">
+                  <div className="text-[10px] font-mono tracking-widest text-[var(--text-muted)] uppercase">
+                    {(hoodie.silhouette || 'OVERSIZED').toUpperCase()}
+                    {hoodie.hasFrontDesign ? ' · + FRONT' : ''}
+                  </div>
                   <h4 className="text-xs font-mono font-bold text-[var(--text-primary)] uppercase truncate">
                     {hoodie.name}
                   </h4>
@@ -181,7 +172,7 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
       ))}
 
       {/* Custom Hoodies Studio Banner */}
-      <section className="p-6 sm:p-14 rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] flex flex-col md:flex-row justify-between items-center gap-6 sm:gap-8">
+      <section className="p-6 sm:p-12 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] flex flex-col md:flex-row justify-between items-start md:items-center gap-6 sm:gap-8">
         <div className="space-y-2 sm:space-y-3 max-w-xl text-left">
           <span className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--accent)] font-bold">
             CUSTOM HOODIES — 1-OF-1 COMMISSIONS
@@ -190,13 +181,13 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
             COMMISSION YOUR OWN ANIME HOODIE
           </h2>
           <p className="text-xs text-[var(--text-secondary)] font-sans leading-relaxed">
-            Upload custom artwork or create custom concepts with our curated color swatches and garment placement options.
+            Upload custom artwork or specify your concept with curated dye palettes and placement controls.
           </p>
         </div>
         <button
           type="button"
           onClick={onNavigateToCustom}
-          className="w-full md:w-auto py-3.5 sm:py-4 px-8 rounded-xl bg-[var(--text-primary)] text-[var(--bg-canvas)] text-xs font-mono tracking-[0.25em] uppercase font-bold hover:opacity-90 flex items-center justify-center gap-2 shadow-xl whitespace-nowrap focus:outline-none"
+          className="w-full md:w-auto py-3.5 px-7 rounded-xl bg-[var(--text-primary)] text-[var(--bg-canvas)] text-xs font-mono tracking-[0.2em] uppercase font-bold hover:opacity-90 flex items-center justify-center gap-2 whitespace-nowrap"
         >
           <span>OPEN CUSTOM STUDIO</span>
           <ArrowUpRight className="w-4 h-4" />

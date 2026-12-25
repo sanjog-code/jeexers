@@ -115,39 +115,41 @@
 
 @layer base {
   :root {
+    color-scheme: dark;
     --bg-canvas: #090908;
     --bg-surface: #121110;
     --bg-surface-elevated: #1a1918;
     --bg-surface-subtle: #0d0c0b;
-    --border-hairline: rgba(255, 255, 255, 0.04);
-    --border-subtle: rgba(255, 255, 255, 0.08);
-    --border-focus: rgba(255, 255, 255, 0.2);
+    --border-hairline: rgba(255, 255, 255, 0.07);
+    --border-subtle: rgba(255, 255, 255, 0.13);
+    --border-focus: rgba(245, 242, 235, 0.45);
     --text-primary: #f5f2eb;
-    --text-secondary: #9c978e;
-    --text-muted: #5e5a52;
+    --text-secondary: #a8a298;
+    --text-muted: #8a8479;
     --accent: #d8c29d;
     --accent-crimson: #a8251e;
     --accent-glow: rgba(216, 194, 157, 0.06);
-    --hood-gradient: radial-gradient(circle at 50% -10%, rgba(216, 194, 157, 0.05) 0%, transparent 70%);
-    --product-backlight: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 45%, transparent 72%);
+    --hood-gradient: radial-gradient(circle at 50% -10%, rgba(216, 194, 157, 0.04) 0%, transparent 70%);
+    --product-backlight: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 45%, transparent 72%);
   }
 
   [data-theme="alabaster"] {
+    color-scheme: light;
     --bg-canvas: #f4f1ea;
     --bg-surface: #eae5dc;
     --bg-surface-elevated: #dfd9ce;
     --bg-surface-subtle: #f8f6f0;
-    --border-hairline: rgba(0, 0, 0, 0.05);
-    --border-subtle: rgba(0, 0, 0, 0.1);
-    --border-focus: rgba(0, 0, 0, 0.3);
+    --border-hairline: rgba(0, 0, 0, 0.08);
+    --border-subtle: rgba(0, 0, 0, 0.15);
+    --border-focus: rgba(18, 17, 16, 0.5);
     --text-primary: #121110;
-    --text-secondary: #59554d;
-    --text-muted: #8c867a;
+    --text-secondary: #4e4a43;
+    --text-muted: #696358;
     --accent: #2e2c28;
     --accent-crimson: #8f221c;
     --accent-glow: rgba(0, 0, 0, 0.04);
     --hood-gradient: radial-gradient(circle at 50% -10%, rgba(0, 0, 0, 0.03) 0%, transparent 70%);
-    --product-backlight: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.09) 0%, rgba(0, 0, 0, 0.02) 45%, transparent 72%);
+    --product-backlight: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.02) 45%, transparent 72%);
   }
 
   * {
@@ -253,28 +255,29 @@
   animation: light-wave 9s ease-in-out infinite;
 }
 
-/* Global button raise without following cursor */
+/* Tactile crisp button feedback without global bubble lift */
 button {
-  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-button:hover:not(:disabled) {
-  transform: translateY(-2.5px);
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 button:active:not(:disabled) {
-  transform: translateY(0px);
+  transform: translateY(1px);
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
 }
 
-/* Navigation: Hover Glow & Converging Edges Underline */
+/* Navigation: Crisp Hover & Converging Edges Underline */
 .nav-link-glow {
   position: relative;
-  transition: all 0.25s ease;
+  transition: color 0.2s ease;
 }
 .nav-link-glow:hover {
-  text-shadow: 0 0 10px rgba(255, 255, 255, 0.35);
   color: var(--text-primary);
-}
-[data-theme="alabaster"] .nav-link-glow:hover {
-  text-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
 }
 
 @keyframes underline-left {
@@ -361,53 +364,21 @@ button:active:not(:disabled) {
   animation: bag-zip-impact 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
 }
 
-.aurora-subtle {
-  background: radial-gradient(ellipse at 50% 0%, rgba(216, 194, 157, 0.04) 0%, transparent 65%);
-}
-
-.eclipse-glow {
-  background: radial-gradient(circle at 50% 50%, rgba(168, 37, 30, 0.08) 0%, transparent 60%);
-}
-
-.silver-ki-glow {
-  background: radial-gradient(circle at 50% 50%, rgba(220, 225, 235, 0.08) 0%, transparent 60%);
-}
-
-/* Texture overlay for raw garment grain feel */
-.fabric-noise {
-  background-image: radial-gradient(rgba(255,255,255,0.02) 1px, transparent 0);
-  background-size: 20px 20px;
-}
-
-[data-theme="alabaster"] .fabric-noise {
-  background-image: radial-gradient(rgba(0,0,0,0.02) 1px, transparent 0);
-}
-
-/* Curated Online Asset Visual Harmonization */
 .atelier-editorial-img {
-  filter: grayscale(18%) contrast(112%) brightness(94%);
-  transition: filter 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  filter: grayscale(12%) contrast(106%) brightness(96%);
+  transition: filter 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .atelier-editorial-img:hover {
-  filter: grayscale(0%) contrast(118%) brightness(100%);
+  filter: grayscale(0%) contrast(108%) brightness(100%);
 }
 
-.atelier-banner-img {
-  filter: grayscale(35%) contrast(120%) brightness(85%);
-  mix-blend-mode: luminosity;
-  opacity: 0.42;
-  transition: opacity 0.6s ease, filter 0.6s ease, transform 0.8s ease;
-}
-
-.atelier-macro-texture {
-  filter: contrast(125%) brightness(90%);
-  mix-blend-mode: hard-light;
-  opacity: 0.18;
-  pointer-events: none;
-}
-
-.bg-noise-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 

@@ -1,7 +1,7 @@
 import React, { useState, useRef } from 'react';
 import type { HoodieItem } from '../data/products';
 import { ProceduralHoodie, HOODIE_COLORWAYS } from './ProceduralHoodie';
-import { ArrowLeft, Check, RotateCw, AlertTriangle, Layers, Camera, Sparkles, Eye } from 'lucide-react';
+import { ArrowLeft, Check, RotateCw, AlertTriangle, Layers } from 'lucide-react';
 
 interface ProductDetailPageProps {
   hoodie: HoodieItem;
@@ -88,11 +88,8 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
         {/* Left: Cardless Floating Garment Specimen Space with Backlight */}
         <div className="lg:col-span-7 flex flex-col items-center justify-center relative">
           {/* Specimen View Mode Selector */}
-          <div className="w-full max-w-lg mb-4 flex items-center justify-between border-b border-[var(--border-subtle)] pb-2 font-mono text-[10px] tracking-widest text-[var(--text-muted)]">
-            <span className="uppercase flex items-center gap-1.5">
-              <Eye className="w-3 h-3 text-[var(--accent)]" />
-              SPECIMEN VIEW
-            </span>
+          <div className="w-full max-w-lg mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2.5 font-mono text-[10px] tracking-widest text-[var(--text-muted)]">
+            <span className="uppercase">SPECIMEN VIEW</span>
             <div className="flex items-center space-x-1">
               {hoodie.backImage && (
                 <button
@@ -146,26 +143,14 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
           {/* Garment Stage Container */}
           <div
             ref={stageRef}
-            className="w-full max-w-lg aspect-square flex items-center justify-center transition-transform duration-700 ease-out relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)]/40 backdrop-blur-sm"
+            className="w-full max-w-lg aspect-square flex items-center justify-center relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]"
           >
             {specimenMode === 'studio' && activeStudioSrc && (
-              <div className="w-full h-full relative group overflow-hidden">
-                <img
-                  src={activeStudioSrc}
-                  alt={`${hoodie.name} ${selectedView} concrete flat-lay studio photo`}
-                  className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
-                />
-                <div className="absolute bottom-3 left-3 right-3 flex justify-between items-center text-[9px] font-mono tracking-widest pointer-events-none">
-                  <span className="px-2.5 py-1 rounded-full bg-black/75 text-white border border-white/15 backdrop-blur-sm uppercase">
-                    STUDIO FLAT-LAY // {selectedView.toUpperCase()} • {HOODIE_COLORWAYS[hoodie.defaultColor]?.name || hoodie.defaultColor}
-                  </span>
-                  {selectedColor !== hoodie.defaultColor && (
-                    <span className="px-2.5 py-1 rounded-full bg-amber-500/90 text-black font-bold uppercase">
-                      SELECT CAD FLAT FOR {selectedColor.toUpperCase()}
-                    </span>
-                  )}
-                </div>
-              </div>
+              <img
+                src={activeStudioSrc}
+                alt={`${hoodie.name} ${selectedView} concrete flat-lay studio photo`}
+                className="w-full h-full object-cover object-center"
+              />
             )}
 
             {specimenMode === 'cad' && (
@@ -185,46 +170,19 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
             )}
 
             {specimenMode === 'onbody' && (
-              <div className="w-full h-full relative group overflow-hidden">
-                <img
-                  src={getLookbookImage()}
-                  alt={`${hoodie.name} on-body editorial`}
-                  className="w-full h-full object-cover object-top"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-canvas)]/80 via-transparent to-black/20 pointer-events-none" />
-                <div className="absolute bottom-4 left-4 right-4 flex justify-between items-end text-[10px] font-mono tracking-widest text-[var(--text-muted)] pointer-events-none">
-                  <div>
-                    <span className="text-[var(--accent)] font-semibold uppercase">ON-BODY LOOKBOOK</span>
-                    <div className="text-[var(--text-primary)] font-bold uppercase">{hoodie.series} // {hoodie.name}</div>
-                  </div>
-                  <span className="px-2 py-0.5 rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/75 backdrop-blur-sm text-[var(--text-secondary)]">
-                    {HOODIE_COLORWAYS[hoodie.defaultColor]?.name || hoodie.defaultColor}
-                  </span>
-                </div>
-              </div>
+              <img
+                src={getLookbookImage()}
+                alt={`${hoodie.name} on-body lookbook`}
+                className="w-full h-full object-cover object-top"
+              />
             )}
 
             {specimenMode === 'texture' && (
-              <div className="w-full h-full relative group overflow-hidden">
-                <img
-                  src={hoodie.frontImage || '/images/jjk-01-front.jpg'}
-                  alt="Heavyweight cotton fleece texture detail"
-                  className="w-full h-full object-cover object-center scale-150 group-hover:scale-175 transition-transform duration-700 ease-out"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-canvas)]/90 via-[var(--bg-canvas)]/20 to-transparent pointer-events-none" />
-                <div className="absolute bottom-4 left-4 right-4 text-[10px] font-mono tracking-widest text-[var(--text-secondary)] pointer-events-none">
-                  <div className="flex items-center gap-1.5 text-[var(--accent)] font-bold uppercase mb-1">
-                    <Sparkles className="w-3 h-3" />
-                    HEAVYWEIGHT COTTON FLEECE
-                  </div>
-                  <div className="text-[var(--text-primary)] text-xs font-semibold uppercase">
-                    STRUCTURED GARMENT-WASHED FINISH
-                  </div>
-                  <div className="text-[9px] text-[var(--text-muted)] mt-1">
-                    Double-needle safety lockstitch · Zero pill brushed interior
-                  </div>
-                </div>
-              </div>
+              <img
+                src={hoodie.frontImage || '/images/jjk-01-front.jpg'}
+                alt="Heavyweight cotton fleece texture detail"
+                className="w-full h-full object-cover object-center scale-125"
+              />
             )}
           </div>
 
@@ -234,9 +192,9 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
               <button
                 type="button"
                 onClick={() => setSelectedView('back')}
-                className={`px-4 py-2 rounded-full transition-all focus:outline-none flex items-center gap-1.5 ${
+                className={`px-4 py-2 rounded-full transition-colors flex items-center gap-1.5 ${
                   selectedView === 'back'
-                    ? 'bg-[var(--text-primary)] text-[var(--bg-canvas)] font-bold shadow'
+                    ? 'bg-[var(--text-primary)] text-[var(--bg-canvas)] font-bold'
                     : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-hairline)]'
                 }`}
               >
@@ -245,9 +203,9 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
               <button
                 type="button"
                 onClick={() => setSelectedView('front')}
-                className={`px-4 py-2 rounded-full transition-all focus:outline-none flex items-center gap-1.5 ${
+                className={`px-4 py-2 rounded-full transition-colors flex items-center gap-1.5 ${
                   selectedView === 'front'
-                    ? 'bg-[var(--text-primary)] text-[var(--bg-canvas)] font-bold shadow'
+                    ? 'bg-[var(--text-primary)] text-[var(--bg-canvas)] font-bold'
                     : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-hairline)]'
                 }`}
               >
@@ -256,9 +214,10 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
               </button>
             </div>
           ) : (
-            <div className="mt-6 sm:mt-8 text-[11px] font-mono tracking-widest text-[var(--text-muted)] uppercase flex items-center gap-2">
-              <Camera className="w-3.5 h-3.5 text-[var(--accent)]" />
-              <span>ATELIER ARCHIVE // ON-LOCATION SPECIMEN ARCHITECTURE</span>
+            <div className="mt-6 sm:mt-8 text-[11px] font-mono tracking-widest text-[var(--text-muted)] uppercase">
+              {specimenMode === 'onbody'
+                ? `${hoodie.series} · ON-BODY ARCHIVAL FIT`
+                : 'HEAVYWEIGHT 100% COTTON FLEECE WEAVE'}
             </div>
           )}
         </div>
@@ -407,9 +366,9 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
               type="button"
               disabled={isOutOfStock}
               onClick={handleAdd}
-              className={`w-full py-4 px-8 text-xs font-mono tracking-[0.25em] uppercase font-bold rounded-xl transition-all duration-300 focus:outline-none shadow-xl flex items-center justify-center space-x-2 ${
+              className={`w-full py-4 px-8 text-xs font-mono tracking-[0.25em] uppercase font-bold rounded-xl transition-colors duration-200 flex items-center justify-center space-x-2 ${
                 isOutOfStock
-                  ? 'bg-red-500/20 text-red-400 border border-red-500/30 cursor-not-allowed'
+                  ? 'bg-red-500/15 text-red-400 border border-red-500/30 cursor-not-allowed'
                   : addedAnimation
                   ? 'bg-emerald-500 text-black'
                   : 'bg-[var(--text-primary)] text-[var(--bg-canvas)] hover:opacity-90 cursor-pointer'

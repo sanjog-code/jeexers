@@ -1,156 +1,116 @@
 import React from 'react';
-import { ShieldCheck, Sparkles, Feather, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 
 interface StudioPageProps {
   onNavigateToCustom?: () => void;
 }
 
 export const StudioPage: React.FC<StudioPageProps> = ({ onNavigateToCustom }) => {
+  const pillars = [
+    {
+      index: '01',
+      title: 'HEAVYWEIGHT COTTON FLEECE',
+      detail: 'Constructed from pure 100% cotton fleece across oversized drop-shoulder, tailored slim-fit, and high-waist cropped blocks with a structured double-layer hood.',
+    },
+    {
+      index: '02',
+      title: 'SOFT DISCHARGE SCREEN PRINTING',
+      detail: 'Artwork binds directly into the cotton grain with breathable discharge and high-density pigment inks — zero stiff plastic vinyl transfers that crack or peel.',
+    },
+    {
+      index: '03',
+      title: '1-OF-1 CUSTOM COMMISSIONS',
+      detail: 'Use the Custom Hoodies workspace to specify your garment color, silhouette placement, and custom artwork alongside curated anime releases.',
+    },
+  ];
+
   return (
-    <div className="w-full min-h-[calc(100vh-5rem)] px-4 sm:px-6 py-12 sm:py-20 max-w-4xl mx-auto flex flex-col font-sans space-y-16">
-      {/* Hero Header */}
-      <div className="space-y-4 text-center max-w-2xl mx-auto">
-        <span className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--text-muted)] block">
-          ABOUT THE JEEXERS
+    <div className="w-full min-h-[calc(100vh-5rem)] px-4 sm:px-6 py-12 sm:py-20 max-w-5xl mx-auto flex flex-col font-sans space-y-14 sm:space-y-20">
+      {/* Editorial Intro */}
+      <div className="space-y-4 max-w-2xl">
+        <span className="text-[11px] font-mono tracking-[0.2em] uppercase text-[var(--text-muted)] block">
+          THE JEEXERS STUDIO
         </span>
-        <h1 className="text-3xl sm:text-5xl font-hero font-bold tracking-tight text-[var(--text-primary)] uppercase leading-tight">
-          BUILT FOR ANIME CULTURE. <br />CRAFTED TO LAST.
+        <h1 className="text-3xl sm:text-5xl font-hero font-bold tracking-[-0.03em] text-[var(--text-primary)] uppercase leading-[1.06]">
+          ANIME APPAREL BUILT TO ARCHIVAL STANDARDS.
         </h1>
-        <p className="text-xs sm:text-sm text-[var(--text-secondary)] font-sans leading-relaxed pt-2">
-          THE JEEXERS is an independent apparel label founded on a simple principle: anime apparel should be as thoughtfully designed and well-constructed as luxury streetwear.
+        <p className="text-sm text-[var(--text-secondary)] font-sans leading-relaxed max-w-[60ch] pt-1">
+          Independent garment engineering pairing heavyweight cotton construction with direct-to-fiber anime illustration.
         </p>
       </div>
 
-      {/* Core Pillars: Important & Only Important Info */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 pt-4">
-        {/* Pillar 1 */}
-        <div className="p-6 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-3">
-          <div className="w-10 h-10 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-hairline)] flex items-center justify-center text-[var(--text-primary)]">
-            <Feather className="w-5 h-5" />
+      {/* Indexed Specification Rows (No decorative icon boxes / symmetrical card grid) */}
+      <div className="border-t border-[var(--border-subtle)] divide-y divide-[var(--border-hairline)]">
+        {pillars.map((pillar) => (
+          <div
+            key={pillar.index}
+            className="py-6 sm:py-8 grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-6 items-baseline"
+          >
+            <div className="md:col-span-2 font-mono text-xs text-[var(--accent)] tabular-nums font-bold">
+              {pillar.index}
+            </div>
+            <h2 className="md:col-span-4 text-sm font-mono font-bold uppercase tracking-wider text-[var(--text-primary)]">
+              {pillar.title}
+            </h2>
+            <p className="md:col-span-6 text-xs sm:text-sm text-[var(--text-secondary)] font-sans leading-relaxed max-w-[62ch]">
+              {pillar.detail}
+            </p>
           </div>
-          <h3 className="text-sm font-mono font-bold uppercase text-[var(--text-primary)]">
-            HEAVYWEIGHT COTTON FLEECE
-          </h3>
-          <p className="text-xs text-[var(--text-secondary)] font-sans leading-relaxed">
-            Constructed from pure 100% heavyweight cotton fleece. Designed with an oversized boxy silhouette, dropped shoulders, and a structured double-layer hood that stands tall.
-          </p>
-        </div>
+        ))}
+      </div>
 
-        {/* Pillar 2 */}
-        <div className="p-6 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-3">
-          <div className="w-10 h-10 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-hairline)] flex items-center justify-center text-[var(--text-primary)]">
-            <Sparkles className="w-5 h-5" />
-          </div>
-          <h3 className="text-sm font-mono font-bold uppercase text-[var(--text-primary)]">
-            PERMANENT SOFT-FEEL PRINTING
-          </h3>
-          <p className="text-xs text-[var(--text-secondary)] font-sans leading-relaxed">
-            We reject stiff, glossy plastic vinyl transfers. Our original artwork is applied with soft discharge inks and high-density screen pigmentation that breathes with the fabric and will not crack or peel.
-          </p>
+      {/* Studio Visual Specimens */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div className="rounded-2xl overflow-hidden aspect-[4/3] border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+          <img
+            src="/images/products/jjk-01-front.jpg"
+            alt="Heavyweight washed onyx cotton fleece flat-lay"
+            className="w-full h-full object-cover object-center atelier-editorial-img"
+          />
         </div>
-
-        {/* Pillar 3 */}
-        <div className="p-6 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-3">
-          <div className="w-10 h-10 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-hairline)] flex items-center justify-center text-[var(--text-primary)]">
-            <ShieldCheck className="w-5 h-5" />
-          </div>
-          <h3 className="text-sm font-mono font-bold uppercase text-[var(--text-primary)]">
-            1-OF-1 CUSTOM COMMISSIONS
-          </h3>
-          <p className="text-xs text-[var(--text-secondary)] font-sans leading-relaxed">
-            Beyond our curated anime collections, our Custom Studio allows you to commission personal custom hoodies with your chosen artwork, specific placements, and tailored colorways.
-          </p>
+        <div className="rounded-2xl overflow-hidden aspect-[4/3] border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+          <img
+            src="/images/products/arch-04-model.jpg"
+            alt="Custom atelier printed hoodie worn on concrete studio floor"
+            className="w-full h-full object-cover object-top atelier-editorial-img"
+          />
         </div>
       </div>
 
-      {/* Atelier Craftsmanship & Texture Visuals */}
-      <div className="space-y-4">
-        <div className="flex items-center justify-between">
-          <span className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--accent)] font-bold">
-            MATERIALITY & FABRICATION
-          </span>
-          <span className="text-[10px] font-mono text-[var(--text-muted)] uppercase">
-            ATELIER LAB SPECIFICATIONS
-          </span>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="group relative rounded-2xl overflow-hidden aspect-[16/10] border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
-            <img
-              src="/images/products/jjk-01-front.jpg"
-              alt="Heavyweight cotton fleece garment silhouette"
-              className="w-full h-full object-cover object-center scale-105 group-hover:scale-110 transition-transform duration-700 ease-out atelier-editorial-img"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-canvas)]/90 via-transparent to-black/20 pointer-events-none" />
-            <div className="absolute bottom-4 left-4 right-4 pointer-events-none">
-              <span className="text-[9px] font-mono text-[var(--accent)] font-semibold uppercase tracking-widest block">
-                CONSTRUCTION // GARMENT WASHED
-              </span>
-              <h4 className="text-xs font-mono font-bold uppercase text-[var(--text-primary)]">
-                HEAVYWEIGHT COTTON FLEECE
-              </h4>
-              <p className="text-[10px] text-[var(--text-secondary)] font-sans mt-0.5">
-                Dense interior fleece preserves structured oversized geometry and double-layer hood volume.
-              </p>
-            </div>
-          </div>
-
-          <div className="group relative rounded-2xl overflow-hidden aspect-[16/10] border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
-            <img
-              src="/images/products/arch-04-model.jpg"
-              alt="Atelier ink pigmentation studio"
-              className="w-full h-full object-cover object-top scale-105 group-hover:scale-110 transition-transform duration-700 ease-out atelier-editorial-img"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-canvas)]/90 via-transparent to-black/20 pointer-events-none" />
-            <div className="absolute bottom-4 left-4 right-4 pointer-events-none">
-              <span className="text-[9px] font-mono text-[var(--accent)] font-semibold uppercase tracking-widest block">
-                PRINT FINISH // SOFT DISCHARGE
-              </span>
-              <h4 className="text-xs font-mono font-bold uppercase text-[var(--text-primary)]">
-                BREATHABLE DISCHARGE PIGMENTATION
-              </h4>
-              <p className="text-[10px] text-[var(--text-secondary)] font-sans mt-0.5">
-                Original artwork binds directly with the cotton fibers without stiff plastic vinyl cracking.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Practical Garment Care & Longevity */}
-      <div className="p-6 sm:p-8 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-4">
-        <h3 className="text-xs font-mono tracking-[0.25em] uppercase text-[var(--text-primary)] font-bold">
-          GARMENT CARE & SIZING ESSENTIALS
+      {/* Practical Garment Care & Sizing */}
+      <div className="p-6 sm:p-8 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-5">
+        <h3 className="text-xs font-mono tracking-[0.2em] uppercase text-[var(--text-primary)] font-bold">
+          GARMENT CARE & SIZING
         </h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-xs text-[var(--text-secondary)] font-sans leading-relaxed">
-          <div className="space-y-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-xs sm:text-sm text-[var(--text-secondary)] font-sans leading-relaxed">
+          <div className="space-y-1.5">
             <div className="font-mono text-[11px] text-[var(--text-primary)] uppercase font-semibold">
-              WASH & PRESERVATION PROTOCOL
+              WASH PROTOCOL
             </div>
             <p>
-              Machine wash inside-out in cold water with similar colors. Hang dry in shade. Avoid high-heat tumble dryers to maintain the rich garment drape and fabric softness over years.
+              Machine wash cold inside-out with mild detergent. Hang dry in shade and avoid high-heat tumble drying to preserve dye tone and print detail.
             </p>
           </div>
-          <div className="space-y-2">
+          <div className="space-y-1.5">
             <div className="font-mono text-[11px] text-[var(--text-primary)] uppercase font-semibold">
-              FIT & SIZING RECOMMENDATION
+              SILHOUETTE FIT
             </div>
             <p>
-              Engineered with a relaxed, modern streetwear boxy fit. Order your standard size for the intended oversized look, or size down if you prefer a classic tailored fit.
+              Order your true size for the intended drape across Oversized, Slim Fit, and Cropped silhouettes; size down once on Oversized cuts for a closer shoulder line.
             </p>
           </div>
         </div>
       </div>
 
-      {/* Custom Commission Call to Action */}
+      {/* Custom Commission Action */}
       {onNavigateToCustom && (
-        <div className="flex flex-col sm:flex-row items-center justify-between p-6 sm:p-8 rounded-2xl bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] gap-4">
-          <div className="space-y-1 text-center sm:text-left">
-            <h4 className="text-sm font-hero font-bold uppercase text-[var(--text-primary)]">
-              WANT A CUSTOM 1-OF-1 ANIME HOODIE?
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-6 sm:p-8 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] gap-4">
+          <div className="space-y-1">
+            <h4 className="text-base font-hero font-bold uppercase text-[var(--text-primary)]">
+              COMMISSION A CUSTOM 1-OF-1 HOODIE
             </h4>
             <p className="text-xs text-[var(--text-secondary)] font-sans">
-              Work with our custom studio to bring your own artwork or favorite scene to life.
+              Upload custom artwork and lock in your exact palette and placement.
             </p>
           </div>
           <button
@@ -164,14 +124,10 @@ export const StudioPage: React.FC<StudioPageProps> = ({ onNavigateToCustom }) =>
         </div>
       )}
 
-      {/* Contact & Support Sign-off */}
-      <div className="pt-6 border-t border-[var(--border-hairline)] text-center space-y-2">
-        <span className="text-[10px] font-mono tracking-widest uppercase text-[var(--text-muted)] block">
-          DIRECT INQUIRIES & SUPPORT
-        </span>
-        <div className="text-xs font-mono text-[var(--text-primary)]">
-          support@thejeexers.com • bespoke@thejeexers.com
-        </div>
+      {/* Contact */}
+      <div className="pt-6 border-t border-[var(--border-hairline)] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 text-xs font-mono text-[var(--text-muted)]">
+        <span className="uppercase tracking-widest">DIRECT SUPPORT</span>
+        <span className="text-[var(--text-primary)]">support@thejeexers.com • bespoke@thejeexers.com</span>
       </div>
     </div>
   );

@@ -23,6 +23,15 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
   const [selectedItemIndex, setSelectedItemIndex] = useState<number>(0);
   const [isStackView, setIsStackView] = useState<boolean>(true);
 
+  React.useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   const totalCount = cart.reduce((acc, item) => acc + item.quantity, 0);
@@ -33,15 +42,15 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
   const activeItem = cart[safeIndex] || cart[0];
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end">
+    <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-label="Shopping Bag">
       {/* Backdrop */}
       <div
         onClick={onClose}
-        className="fixed inset-0 bg-black/75 backdrop-blur-sm transition-opacity"
+        className="fixed inset-0 bg-black/75 transition-opacity"
       />
 
       {/* Modern Cardless Atelier Drawer */}
-      <div className="relative w-full max-w-lg h-full bg-[var(--bg-canvas)] border-l border-[var(--border-hairline)] z-10 flex flex-col justify-between shadow-2xl">
+      <div className="relative w-full max-w-lg h-full bg-[var(--bg-canvas)] border-l border-[var(--border-subtle)] z-10 flex flex-col justify-between">
         {/* Drawer Header */}
         <div className="flex justify-between items-center px-6 sm:px-8 py-5 border-b border-[var(--border-hairline)]">
           <div>
@@ -81,7 +90,7 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
             {/* Stage Canvas: Deep Cavity with Stacked Folded Hoodies */}
             <div className="relative h-48 w-full rounded-2xl border border-[var(--border-subtle)] flex items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.03)_0%,transparent_75%)]">
               {/* Minimal Clean Tray Base with only THE JEEXERS brandmark */}
-              <div className="absolute inset-x-8 bottom-3 top-3 rounded-xl border border-[var(--border-subtle)] flex items-center justify-center p-3.5 bg-[var(--bg-canvas)] shadow-2xl">
+              <div className="absolute inset-x-8 bottom-3 top-3 rounded-xl border border-[var(--border-subtle)] flex items-center justify-center p-3.5 bg-[var(--bg-canvas)]">
                 <span className="font-logo text-lg sm:text-xl font-black tracking-[0.25em] uppercase text-[var(--text-primary)] logo-light-wave">
                   THE JEEXERS
                 </span>
@@ -255,7 +264,7 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
             <button
               type="button"
               onClick={onProceedToCheckout}
-              className="w-full py-3.5 text-xs font-mono tracking-[0.25em] uppercase font-bold rounded-xl bg-[var(--text-primary)] text-[var(--bg-canvas)] hover:opacity-90 transition-all flex items-center justify-center space-x-2 focus:outline-none shadow-xl"
+              className="w-full py-3.5 text-xs font-mono tracking-[0.2em] uppercase font-bold rounded-xl bg-[var(--text-primary)] text-[var(--bg-canvas)] hover:opacity-90 transition-opacity flex items-center justify-center space-x-2"
             >
               <span>ENTER SECURE CHECKOUT</span>
               <ArrowRight className="w-4 h-4" />

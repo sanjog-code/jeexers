@@ -3,7 +3,7 @@ import type { CartEntry } from '../types';
 import { ProceduralHoodie } from './ProceduralHoodie';
 import { ACTIVE_COUPONS } from '../data/products';
 import type { CouponCode } from '../data/products';
-import { ArrowLeft, CheckCircle2, Lock, ShieldCheck, Tag, Sparkles, Check, AlertCircle } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Lock, ShieldCheck, Tag, Check, AlertCircle } from 'lucide-react';
 
 interface CheckoutSpaceProps {
   cart: CartEntry[];
@@ -224,7 +224,7 @@ export const CheckoutSpace: React.FC<CheckoutSpaceProps> = ({
                       required
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      placeholder="Jane Doe"
+                      placeholder="Kenji Takahashi"
                       className="w-full px-3.5 py-2.5 bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-lg text-xs font-mono text-[var(--text-primary)] focus:outline-none focus:border-[var(--text-primary)]"
                     />
                   </div>
@@ -251,7 +251,7 @@ export const CheckoutSpace: React.FC<CheckoutSpaceProps> = ({
                     required
                     value={address}
                     onChange={(e) => setAddress(e.target.value)}
-                    placeholder="123 Atelier Street, Suite 4B"
+                    placeholder="14-2 Nogizaka, Minato-ku"
                     className="w-full px-3.5 py-2.5 bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-lg text-xs font-mono text-[var(--text-primary)] focus:outline-none focus:border-[var(--text-primary)]"
                   />
                 </div>
@@ -350,7 +350,7 @@ export const CheckoutSpace: React.FC<CheckoutSpaceProps> = ({
             <button
               type="submit"
               disabled={isProcessing || cart.length === 0}
-              className="w-full py-4 text-xs font-mono tracking-[0.25em] uppercase font-bold rounded-xl bg-[var(--text-primary)] text-[var(--bg-canvas)] hover:opacity-90 disabled:opacity-50 transition-all flex items-center justify-center space-x-2 focus:outline-none shadow-xl"
+              className="w-full py-4 text-xs font-mono tracking-[0.2em] uppercase font-bold rounded-xl bg-[var(--text-primary)] text-[var(--bg-canvas)] hover:opacity-90 disabled:opacity-50 transition-opacity flex items-center justify-center space-x-2"
             >
               <ShieldCheck className="w-4 h-4" />
               <span>{isProcessing ? 'AUTHORIZING SIMULATED PAYMENT...' : `CONFIRM ORDER ($${total}.00)`}</span>
@@ -462,8 +462,7 @@ export const CheckoutSpace: React.FC<CheckoutSpaceProps> = ({
           {!appliedCoupon && (
             <div className="p-4 rounded-2xl bg-[var(--bg-canvas)] border border-[var(--border-subtle)] space-y-3 font-sans">
               <div className="space-y-1">
-                <span className="text-[10px] font-mono tracking-widest text-[var(--accent)] font-bold uppercase flex items-center gap-1">
-                  <Sparkles className="w-3 h-3" />
+                <span className="text-[10px] font-mono tracking-widest text-[var(--accent)] font-bold uppercase block">
                   WANT 15% OFF THIS ORDER?
                 </span>
                 <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">

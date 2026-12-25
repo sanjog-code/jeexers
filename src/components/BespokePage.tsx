@@ -3,8 +3,7 @@ import type { GarmentPlacement } from './ProceduralHoodie';
 import { ProceduralHoodie } from './ProceduralHoodie';
 import { CURATED_PALETTES, HEX_GRID_SWATCHES } from '../data/palettes';
 import { ImageAdjustModal } from './ImageAdjustModal';
-import { InteractiveMagnetic } from './InteractiveMagnetic';
-import { Upload, Check, Sliders, RefreshCw } from 'lucide-react';
+import { Upload, Check, Sliders } from 'lucide-react';
 
 interface BespokePageProps {
   onBespokeOrder: (
@@ -42,7 +41,6 @@ export const BespokePage: React.FC<BespokePageProps> = ({ onBespokeOrder }) => {
   const [uploadedImage, setUploadedImage] = useState<string | null>(null);
   const [isAdjustModalOpen, setIsAdjustModalOpen] = useState<boolean>(false);
   const [blendMode, setBlendMode] = useState<'multiply' | 'normal' | 'screen'>('multiply');
-  const [aiGenerating, setAiGenerating] = useState<boolean>(false);
   const [submitted, setSubmitted] = useState<boolean>(false);
   const [paletteTab, setPaletteTab] = useState<'curated' | 'hexgrid'>('curated');
 
@@ -80,15 +78,6 @@ export const BespokePage: React.FC<BespokePageProps> = ({ onBespokeOrder }) => {
     if (/^#[0-9A-Fa-f]{6}$/.test(val) || /^#[0-9A-Fa-f]{3}$/.test(val)) {
       setSelectedHex(val);
     }
-  };
-
-  // AI Concept Simulator
-  const handleGenerateAi = () => {
-    if (!concept.trim()) return;
-    setAiGenerating(true);
-    setTimeout(() => {
-      setAiGenerating(false);
-    }, 1200);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -130,13 +119,12 @@ export const BespokePage: React.FC<BespokePageProps> = ({ onBespokeOrder }) => {
           {/* Angle Perspective Toggle */}
           <div className="w-full flex justify-between items-center mb-6">
             <span className="text-[10px] font-mono tracking-widest text-[var(--text-muted)] uppercase">
-              STUDIO REAL-TIME VIEWPORT
+              LIVE COMMISSION PREVIEW
             </span>
             <div className="flex space-x-2 text-xs font-sans">
-              <InteractiveMagnetic
+              <button
                 type="button"
                 onClick={() => setView('back')}
-                strength={0.2}
                 className={`px-3.5 py-1.5 rounded-lg transition-colors text-xs font-semibold ${
                   view === 'back'
                     ? 'bg-[var(--text-primary)] text-[var(--bg-canvas)]'
@@ -144,11 +132,10 @@ export const BespokePage: React.FC<BespokePageProps> = ({ onBespokeOrder }) => {
                 }`}
               >
                 BACK VIEW
-              </InteractiveMagnetic>
-              <InteractiveMagnetic
+              </button>
+              <button
                 type="button"
                 onClick={() => setView('front')}
-                strength={0.2}
                 className={`px-3.5 py-1.5 rounded-lg transition-colors text-xs font-semibold ${
                   view === 'front'
                     ? 'bg-[var(--text-primary)] text-[var(--bg-canvas)]'
@@ -156,7 +143,7 @@ export const BespokePage: React.FC<BespokePageProps> = ({ onBespokeOrder }) => {
                 }`}
               >
                 FRONT VIEW
-              </InteractiveMagnetic>
+              </button>
             </div>
           </div>
 
@@ -177,15 +164,14 @@ export const BespokePage: React.FC<BespokePageProps> = ({ onBespokeOrder }) => {
           {/* Viewport Action Controls */}
           <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-xs font-sans">
             {uploadedImage ? (
-              <InteractiveMagnetic
+              <button
                 type="button"
                 onClick={() => setIsAdjustModalOpen(true)}
-                strength={0.25}
                 className="px-4 py-2 rounded-xl bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] hover:border-[var(--text-primary)] text-[var(--text-primary)] flex items-center gap-2 transition-colors font-semibold"
               >
                 <Sliders className="w-3.5 h-3.5" />
                 <span>ADJUST / CROP / ROTATE ARTWORK</span>
-              </InteractiveMagnetic>
+              </button>
             ) : null}
 
             <div className="text-[11px] font-mono text-[var(--text-secondary)] uppercase">
@@ -215,11 +201,10 @@ export const BespokePage: React.FC<BespokePageProps> = ({ onBespokeOrder }) => {
             </span>
             <div className="grid grid-cols-2 gap-2 font-sans">
               {(view === 'back' ? backPlacements : frontPlacements).map((p) => (
-                <InteractiveMagnetic
+                <button
                   key={p.id}
                   type="button"
                   onClick={() => setPlacement(p.id)}
-                  strength={0.2}
                   className={`py-2 px-3 text-[11px] font-semibold tracking-wider uppercase rounded-lg border text-left transition-colors ${
                     placement === p.id
                       ? 'bg-[var(--text-primary)] text-[var(--bg-canvas)] border-transparent'
@@ -227,7 +212,7 @@ export const BespokePage: React.FC<BespokePageProps> = ({ onBespokeOrder }) => {
                   }`}
                 >
                   {p.label}
-                </InteractiveMagnetic>
+                </button>
               ))}
             </div>
           </div>
@@ -235,19 +220,18 @@ export const BespokePage: React.FC<BespokePageProps> = ({ onBespokeOrder }) => {
           {/* Presets */}
           <div className="space-y-2">
             <span className="text-[10px] font-mono tracking-wider text-[var(--text-secondary)] uppercase block">
-              PRESET INSPIRATIONS
+              PRESET CONCEPTS
             </span>
             <div className="flex flex-wrap gap-2">
               {BESPOKE_PRESETS.map((p) => (
-                <InteractiveMagnetic
+                <button
                   key={p.id}
                   type="button"
                   onClick={() => handleSelectPreset(p)}
-                  strength={0.2}
                   className="px-3 py-1.5 text-[10px] font-sans font-semibold tracking-wider uppercase rounded-lg bg-[var(--bg-surface)] border border-[var(--border-hairline)] hover:border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
                 >
                   {p.name}
-                </InteractiveMagnetic>
+                </button>
               ))}
             </div>
           </div>
@@ -293,20 +277,19 @@ export const BespokePage: React.FC<BespokePageProps> = ({ onBespokeOrder }) => {
                     </span>
                     <div className="flex flex-wrap gap-2">
                       {group.colors.map((c) => (
-                        <InteractiveMagnetic
+                        <button
                           key={c.id}
                           type="button"
                           onClick={() => handleColorChange(c.hex)}
-                          strength={0.25}
-                          ariaLabel={`Select ${c.name} (${c.hex})`}
-                          className={`w-7 h-7 rounded-full border border-[var(--border-subtle)] transition-transform ${
+                          aria-label={`Select ${c.name} (${c.hex})`}
+                          className={`w-8 h-8 rounded-full border border-[var(--border-subtle)] transition-opacity ${
                             selectedHex.toLowerCase() === c.hex.toLowerCase()
-                              ? 'ring-2 ring-[var(--text-primary)] scale-110'
+                              ? 'ring-2 ring-[var(--text-primary)] ring-offset-2 ring-offset-[var(--bg-surface)]'
                               : 'opacity-80 hover:opacity-100'
                           }`}
                         >
                           <span className="block w-full h-full rounded-full" style={{ backgroundColor: c.hex }} />
-                        </InteractiveMagnetic>
+                        </button>
                       ))}
                     </div>
                   </div>
@@ -317,20 +300,19 @@ export const BespokePage: React.FC<BespokePageProps> = ({ onBespokeOrder }) => {
               <div className="space-y-3 pt-1">
                 <div className="grid grid-cols-6 gap-2">
                   {HEX_GRID_SWATCHES.map((hex) => (
-                    <InteractiveMagnetic
+                    <button
                       key={hex}
                       type="button"
                       onClick={() => handleColorChange(hex)}
-                      strength={0.2}
-                      ariaLabel={`Select hex ${hex}`}
-                      className={`h-7 rounded-md border border-[var(--border-hairline)] transition-all ${
+                      aria-label={`Select hex ${hex}`}
+                      className={`h-8 rounded-md border border-[var(--border-hairline)] transition-opacity ${
                         selectedHex.toLowerCase() === hex.toLowerCase()
-                          ? 'ring-2 ring-[var(--text-primary)] scale-105'
-                          : 'opacity-75 hover:opacity-100'
+                          ? 'ring-2 ring-[var(--text-primary)]'
+                          : 'opacity-80 hover:opacity-100'
                       }`}
                     >
                       <span className="block w-full h-full rounded-[inherit]" style={{ backgroundColor: hex }} />
-                    </InteractiveMagnetic>
+                    </button>
                   ))}
                 </div>
 
@@ -412,29 +394,19 @@ export const BespokePage: React.FC<BespokePageProps> = ({ onBespokeOrder }) => {
             </div>
           </div>
 
-          {/* AI Concept Simulator */}
-          <div className="p-5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-hairline)] space-y-3 font-sans">
-            <span className="text-xs uppercase tracking-wider text-[var(--text-primary)] font-bold block">
-              AI ATELIER VISION GENERATOR
-            </span>
-
-            <div className="flex gap-2">
-              <input
-                type="text"
-                value={concept}
-                onChange={(e) => setConcept(e.target.value)}
-                placeholder="Describe your anime vision..."
-                className="flex-1 px-3 py-2 bg-[var(--bg-surface-elevated)] border border-[var(--border-hairline)] rounded-lg text-xs font-mono text-[var(--text-primary)] focus:outline-none focus:border-[var(--border-focus)]"
-              />
-              <InteractiveMagnetic
-                type="button"
-                onClick={handleGenerateAi}
-                strength={0.25}
-                className="px-4 py-2 bg-[var(--text-primary)] text-[var(--bg-canvas)] rounded-lg text-xs font-mono tracking-wider uppercase font-bold disabled:opacity-50 flex items-center gap-1.5 focus:outline-none"
-              >
-                {aiGenerating ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : 'GENERATE'}
-              </InteractiveMagnetic>
-            </div>
+          {/* Custom Design Brief */}
+          <div className="p-5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-hairline)] space-y-2.5 font-sans">
+            <label htmlFor="custom-design-brief" className="text-xs uppercase tracking-wider text-[var(--text-primary)] font-bold block">
+              CUSTOM DESIGN BRIEF / NOTES
+            </label>
+            <textarea
+              id="custom-design-brief"
+              rows={2}
+              value={concept}
+              onChange={(e) => setConcept(e.target.value)}
+              placeholder="Specify character scene, ink tones, or placement notes for production..."
+              className="w-full px-3 py-2 bg-[var(--bg-surface-elevated)] border border-[var(--border-hairline)] rounded-lg text-xs font-mono text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--border-focus)] resize-none"
+            />
           </div>
 
           {/* Size Matrix */}
@@ -472,14 +444,13 @@ export const BespokePage: React.FC<BespokePageProps> = ({ onBespokeOrder }) => {
               </p>
             </div>
           ) : (
-            <InteractiveMagnetic
+            <button
               type="button"
               onClick={(e) => handleSubmit(e as unknown as React.FormEvent)}
-              strength={0.3}
-              className="w-full py-4 text-xs font-mono tracking-[0.25em] uppercase font-bold rounded-xl bg-[var(--text-primary)] text-[var(--bg-canvas)] hover:opacity-90 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] shadow-lg flex items-center justify-center"
+              className="w-full py-4 text-xs font-mono tracking-[0.2em] uppercase font-bold rounded-xl bg-[var(--text-primary)] text-[var(--bg-canvas)] hover:opacity-90 transition-opacity flex items-center justify-center"
             >
               <span>LOCK IN CUSTOM COMMISSION ($260)</span>
-            </InteractiveMagnetic>
+            </button>
           )}
         </div>
       </div>

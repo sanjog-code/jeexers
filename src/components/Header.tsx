@@ -27,6 +27,15 @@ export const Header: React.FC<HeaderProps> = ({
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
   const isOpen = bagAnimationState === 'unzipping' || bagAnimationState === 'open';
 
+  React.useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [mobileMenuOpen]);
+
   const handleNav = (page: PageView) => {
     onNavigate(page);
     setMobileMenuOpen(false);
@@ -113,13 +122,13 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={onToggleTheme}
-            className="p-2 sm:p-2.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors rounded-full hover:bg-[var(--border-subtle)] focus:outline-none"
+            className="w-10 h-10 flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors rounded-full hover:bg-[var(--bg-surface)]"
             aria-label={`Switch to ${theme === 'obsidian' ? 'Light' : 'Dark'} Mode`}
           >
             {theme === 'obsidian' ? (
-              <Sun className="w-4 h-4 transition-transform hover:rotate-90 duration-300" />
+              <Sun className="w-4 h-4" />
             ) : (
-              <Moon className="w-4 h-4 transition-transform hover:-rotate-45 duration-300" />
+              <Moon className="w-4 h-4" />
             )}
           </button>
 
@@ -128,11 +137,11 @@ export const Header: React.FC<HeaderProps> = ({
             ref={bagIconRef}
             type="button"
             onClick={onOpenBag}
-            className={`relative p-2 sm:p-2.5 rounded-full border border-transparent hover:border-[var(--border-hairline)] hover:bg-[var(--bg-surface)] transition-all duration-300 focus:outline-none ${
+            className={`relative w-10 h-10 flex items-center justify-center rounded-full border border-transparent hover:border-[var(--border-subtle)] hover:bg-[var(--bg-surface)] transition-colors duration-200 ${
               isOpen
-                ? 'animate-bag-unzip ring-2 ring-red-500 shadow-lg shadow-red-500/20'
+                ? 'animate-bag-unzip ring-2 ring-red-600'
                 : bagAnimationState === 'impact'
-                ? 'animate-bag-impact ring-2 ring-white shadow-xl shadow-red-600/40'
+                ? 'animate-bag-impact ring-2 ring-[var(--text-primary)]'
                 : ''
             }`}
             aria-label={`View Shopping Backpack, ${cartCount} items`}
@@ -145,9 +154,9 @@ export const Header: React.FC<HeaderProps> = ({
               theme={theme}
             />
 
-            {/* Glowing Red Dot Badge with Product Count */}
+            {/* Crimson Counter Dot */}
             {cartCount > 0 && (
-              <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 bg-red-600 text-white text-[10px] font-mono font-bold rounded-full flex items-center justify-center shadow-lg shadow-red-600/40 ring-2 ring-[var(--bg-canvas)] animate-scale-in">
+              <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 bg-red-600 text-white text-[10px] font-mono font-bold tabular-nums rounded-full flex items-center justify-center ring-2 ring-[var(--bg-canvas)]">
                 {cartCount}
               </span>
             )}

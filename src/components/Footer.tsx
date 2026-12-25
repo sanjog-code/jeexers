@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import type { PageView } from '../types';
-import { ArrowUpRight, Check, X, Shield, Truck, RefreshCw, HelpCircle, Cookie } from 'lucide-react';
+import { ArrowUpRight, Check, X } from 'lucide-react';
 
 interface FooterProps {
   onNavigate: (page: PageView) => void;
@@ -12,6 +12,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onSelectSeries, onOp
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
   const [modalTopic, setModalTopic] = useState<{ title: string; content: string } | null>(null);
+
+  useEffect(() => {
+    if (!modalTopic) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setModalTopic(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [modalTopic]);
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
@@ -234,9 +243,8 @@ For inquiries regarding our use of cookies, contact support@thejeexers.com.`;
                       '• We offer tracked worldwide shipping on all orders.\n• Standard orders are dispatched within 2-3 business days.\n• Custom hoodie commissions are individually crafted and dispatched within 5-7 business days.\n• Live tracking numbers are emailed as soon as the package is handed to the courier.'
                     )
                   }
-                  className="hover:text-[var(--text-primary)] transition-colors text-left flex items-center gap-1.5"
+                  className="hover:text-[var(--text-primary)] transition-colors text-left"
                 >
-                  <Truck className="w-3 h-3 text-emerald-400" />
                   <span>Shipping & Delivery</span>
                 </button>
               </li>
@@ -249,9 +257,8 @@ For inquiries regarding our use of cookies, contact support@thejeexers.com.`;
                       'We want you to love your hoodie.\n\n• Returns or size exchanges are accepted within 14 days of delivery for unworn, unwashed items in original condition.\n• For custom 1-of-1 pieces, we review any fit or quality concerns directly to ensure you are 100% satisfied.\n• Reach out to support@thejeexers.com to start an exchange.'
                     )
                   }
-                  className="hover:text-[var(--text-primary)] transition-colors text-left flex items-center gap-1.5"
+                  className="hover:text-[var(--text-primary)] transition-colors text-left"
                 >
-                  <RefreshCw className="w-3 h-3 text-emerald-400" />
                   <span>14-Day Returns & Exchanges</span>
                 </button>
               </li>
@@ -268,9 +275,8 @@ For inquiries regarding our use of cookies, contact support@thejeexers.com.`;
                 <button
                   type="button"
                   onClick={() => openInfoModal('Privacy Policy', privacyPolicyContent)}
-                  className="hover:text-[var(--text-primary)] transition-colors text-left flex items-center gap-1.5"
+                  className="hover:text-[var(--text-primary)] transition-colors text-left"
                 >
-                  <Shield className="w-3 h-3 text-[var(--text-muted)]" />
                   <span>Privacy Policy</span>
                 </button>
               </li>
@@ -278,9 +284,8 @@ For inquiries regarding our use of cookies, contact support@thejeexers.com.`;
                 <button
                   type="button"
                   onClick={() => openInfoModal('Cookie Policy', cookiePolicyContent)}
-                  className="hover:text-[var(--text-primary)] transition-colors text-left flex items-center gap-1.5"
+                  className="hover:text-[var(--text-primary)] transition-colors text-left"
                 >
-                  <Cookie className="w-3 h-3 text-[var(--text-muted)]" />
                   <span>Cookie Policy</span>
                 </button>
               </li>
@@ -293,9 +298,8 @@ For inquiries regarding our use of cookies, contact support@thejeexers.com.`;
                       'CUSTOMER SUPPORT & INQUIRIES\n\n• Email: support@thejeexers.com\n• Hours: Monday – Friday, 9:00 AM – 6:00 PM\n• Custom Inquiries: bespoke@thejeexers.com\n\nWe respond to all order queries and custom requests within 24 hours.'
                     )
                   }
-                  className="hover:text-[var(--text-primary)] transition-colors text-left flex items-center gap-1.5 text-[var(--accent)] font-medium"
+                  className="hover:text-[var(--text-primary)] transition-colors text-left text-[var(--accent)] font-medium"
                 >
-                  <HelpCircle className="w-3 h-3" />
                   <span>Contact & Support</span>
                 </button>
               </li>
@@ -320,20 +324,20 @@ For inquiries regarding our use of cookies, contact support@thejeexers.com.`;
             )}
           </div>
           <div className="flex space-x-6 text-[var(--text-secondary)]">
-            <span>PREMIUM HEAVYWEIGHT HOODIES</span>
-            <span>SHIPPED WORLDWIDE</span>
+            <span>HEAVYWEIGHT COTTON FLEECE</span>
+            <span>WORLDWIDE DISPATCH</span>
           </div>
         </div>
       </div>
 
       {/* Interactive Modal for Policies & Care Guides */}
       {modalTopic && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label={modalTopic.title}>
           <div
             onClick={() => setModalTopic(null)}
-            className="fixed inset-0 bg-black/75 backdrop-blur-sm transition-opacity"
+            className="fixed inset-0 bg-black/75 transition-opacity"
           />
-          <div className="relative w-full max-w-lg max-h-[85vh] overflow-y-auto bg-[var(--bg-canvas)] border border-[var(--border-subtle)] rounded-2xl p-6 sm:p-8 z-10 space-y-4 shadow-2xl">
+          <div className="relative w-full max-w-lg max-h-[85vh] overflow-y-auto bg-[var(--bg-canvas)] border border-[var(--border-subtle)] rounded-2xl p-6 sm:p-8 z-10 space-y-4">
             <div className="flex justify-between items-start">
               <h3 className="text-base sm:text-lg font-hero font-bold tracking-tight text-[var(--text-primary)] uppercase">
                 {modalTopic.title}
@@ -341,7 +345,8 @@ For inquiries regarding our use of cookies, contact support@thejeexers.com.`;
               <button
                 type="button"
                 onClick={() => setModalTopic(null)}
-                className="p-1 text-[var(--text-secondary)] hover:text-[var(--text-primary)] focus:outline-none"
+                aria-label="Close dialog"
+                className="p-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               >
                 <X className="w-5 h-5" />
               </button>

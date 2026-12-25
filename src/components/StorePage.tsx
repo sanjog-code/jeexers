@@ -3,7 +3,7 @@ import type { HoodieItem } from '../data/products';
 import { HOODIE_COLLECTION } from '../data/products';
 import { HOODIE_COLORWAYS } from './ProceduralHoodie';
 import { HoodieMediaPreview } from './HoodieMediaPreview';
-import { SlidersHorizontal, Sparkles, Compass, Search, X, Tag, Layers } from 'lucide-react';
+import { SlidersHorizontal, Compass, Search, X, Tag, Layers, ChevronDown } from 'lucide-react';
 
 interface StorePageProps {
   onSelectHoodie: (item: HoodieItem) => void;
@@ -183,17 +183,21 @@ export const StorePage: React.FC<StorePageProps> = ({
             {/* Price Sort */}
             <div className="flex items-center gap-2">
               <span className="text-[10px] tracking-widest text-[var(--text-muted)] uppercase">
-                PRICE:
+                SORT:
               </span>
-              <select
-                value={priceSort}
-                onChange={(e) => setPriceSort(e.target.value as any)}
-                className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-lg px-2 py-1 text-xs font-mono text-[var(--text-primary)] focus:outline-none"
-              >
-                <option value="default">CURATED</option>
-                <option value="low-high">LOW → HIGH</option>
-                <option value="high-low">HIGH → LOW</option>
-              </select>
+              <div className="relative">
+                <select
+                  aria-label="Sort designs by price"
+                  value={priceSort}
+                  onChange={(e) => setPriceSort(e.target.value as any)}
+                  className="appearance-none bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-lg pl-3 pr-7 py-1.5 text-xs font-mono text-[var(--text-primary)] focus:outline-none cursor-pointer"
+                >
+                  <option value="default">CURATED</option>
+                  <option value="low-high">LOW → HIGH</option>
+                  <option value="high-low">HIGH → LOW</option>
+                </select>
+                <ChevronDown className="w-3.5 h-3.5 text-[var(--text-muted)] pointer-events-none absolute right-2 top-1/2 -translate-y-1/2" />
+              </div>
             </div>
           </div>
         </div>
@@ -270,39 +274,25 @@ export const StorePage: React.FC<StorePageProps> = ({
                 key={hoodie.id}
                 type="button"
                 onClick={() => onSelectHoodie(hoodie)}
-                className="group cursor-pointer relative flex flex-col items-center justify-center p-3 transition-all duration-500 ease-out focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--border-focus)] text-left w-full bg-transparent border-0"
+                className="group cursor-pointer flex flex-col items-center p-2 transition-colors duration-200 text-left w-full bg-transparent border-0 rounded-2xl"
                 aria-label={`Inspect ${hoodie.name} specimen 0${idx + 1}`}
               >
-                {/* Silhouette Shape & Graphic View */}
-                <div className="w-full aspect-square relative flex items-center justify-center">
-                  <div className="w-full h-full flex items-center justify-center">
-                    <HoodieMediaPreview
-                      hoodie={hoodie}
-                      view="back"
-                      size="92%"
-                      showBacklight={true}
-                      priority={idx < 4}
-                      imgClassName="transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
-                    />
-                  </div>
-
-                  {/* Top Badges: Silhouette + Dual-Sided */}
-                  <div className="absolute top-2.5 left-2.5 z-10 flex flex-col gap-1 items-start pointer-events-none">
-                    <span className="text-[9px] font-mono tracking-wider uppercase px-2 py-0.5 rounded-full border border-[var(--border-subtle)] text-[var(--text-primary)] bg-[var(--bg-canvas)]/85 backdrop-blur-sm font-semibold">
-                      {hoodie.silhouette || 'OVERSIZED'}
-                    </span>
-                    {hoodie.hasFrontDesign && (
-                      <span className="text-[8px] font-mono tracking-wider uppercase px-1.5 py-0.5 rounded-full border border-[var(--border-hairline)] text-[var(--text-secondary)] bg-[var(--bg-canvas)]/85 backdrop-blur-sm">
-                        FRONT + BACK
-                      </span>
-                    )}
-                  </div>
+                <div className="w-full aspect-square relative flex items-center justify-center overflow-hidden rounded-2xl">
+                  <HoodieMediaPreview
+                    hoodie={hoodie}
+                    view="back"
+                    size="92%"
+                    showBacklight={true}
+                    priority={idx < 4}
+                    imgClassName="transition-opacity duration-300 group-hover:opacity-95"
+                  />
                 </div>
 
                 {/* Minimalist Product Label */}
                 <div className="mt-4 text-center space-y-1 w-full">
                   <div className="text-[10px] font-mono tracking-widest text-[var(--text-muted)] uppercase">
-                    {hoodie.series}
+                    {hoodie.series} · {(hoodie.silhouette || 'OVERSIZED').toUpperCase()}
+                    {hoodie.hasFrontDesign ? ' · + FRONT' : ''}
                   </div>
                   <h4 className="text-xs font-mono font-bold text-[var(--text-primary)] uppercase truncate">
                     {hoodie.name}
@@ -319,19 +309,19 @@ export const StorePage: React.FC<StorePageProps> = ({
 
       {/* ===================== 2 BIG SHOWCASE PIECES ===================== */}
       <div className="pt-12 border-t border-[var(--border-hairline)] space-y-8 sm:space-y-10">
-        <div className="flex items-center space-x-2">
-          <Sparkles className="w-4 h-4 text-[var(--accent)]" />
+        <div className="flex items-center justify-between">
           <span className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--accent)] font-bold">
             MONUMENTAL SHOWCASE EDITIONS
           </span>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-14">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12">
           {showcasePieces.map((showcase, index) => (
-            <div
+            <button
               key={showcase.id}
+              type="button"
               onClick={() => onSelectHoodie(showcase)}
-              className="cursor-pointer group flex flex-col sm:flex-row items-center p-6 sm:p-12 rounded-3xl border border-[var(--border-hairline)] hover:border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-elevated)] transition-all duration-500"
+              className="cursor-pointer group flex flex-col sm:flex-row items-center p-6 sm:p-10 rounded-2xl border border-[var(--border-hairline)] hover:border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-elevated)] transition-colors duration-200 text-left w-full"
             >
               <div className="w-full sm:w-1/2 aspect-square flex items-center justify-center">
                 <HoodieMediaPreview
@@ -339,19 +329,19 @@ export const StorePage: React.FC<StorePageProps> = ({
                   view="back"
                   size="100%"
                   showBacklight={true}
-                  imgClassName="transition-transform duration-700 ease-out group-hover:scale-105"
+                  imgClassName="transition-opacity duration-300 group-hover:opacity-95"
                 />
               </div>
 
-              <div className="w-full sm:w-1/2 sm:pl-8 mt-6 sm:mt-0 space-y-3 sm:space-y-4 text-left">
-                <div className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--text-muted)]">
-                  FLAGSHIP PIECE 0{index + 1} • {showcase.silhouette?.toUpperCase() || 'OVERSIZED'}
+              <div className="w-full sm:w-1/2 sm:pl-8 mt-6 sm:mt-0 space-y-3 sm:space-y-4">
+                <div className="text-[10px] font-mono tracking-[0.3em] uppercase text-[var(--text-muted)] tabular-nums">
+                  FLAGSHIP 0{index + 1} · {showcase.silhouette?.toUpperCase() || 'OVERSIZED'}
                 </div>
                 <h3 className="text-xl sm:text-3xl font-hero font-bold tracking-tight text-[var(--text-primary)] uppercase">
                   {showcase.name}
                 </h3>
                 <p className="text-xs text-[var(--text-secondary)] font-sans leading-relaxed line-clamp-3">
-                  {showcase.description || 'Heavyweight 100% cotton fleece with high-density original graphic.'}
+                  {showcase.description || 'Heavyweight 100% cotton fleece with direct-to-fiber graphic print.'}
                 </p>
                 <div className="pt-2 flex items-center justify-between">
                   <span className="text-lg sm:text-xl font-mono text-[var(--text-primary)] font-bold tabular-nums">
@@ -362,7 +352,7 @@ export const StorePage: React.FC<StorePageProps> = ({
                   </span>
                 </div>
               </div>
-            </div>
+            </button>
           ))}
         </div>
       </div>
@@ -380,7 +370,7 @@ export const StorePage: React.FC<StorePageProps> = ({
                 ADDITIONAL ATELIER EDITIONS
               </h2>
             </div>
-            <span className="text-xs font-mono text-[var(--text-secondary)]">
+            <span className="text-xs font-mono text-[var(--text-secondary)] tabular-nums">
               {postShowcasePieces.length} ADDITIONAL PIECES
             </span>
           </div>
@@ -391,35 +381,23 @@ export const StorePage: React.FC<StorePageProps> = ({
                 key={hoodie.id}
                 type="button"
                 onClick={() => onSelectHoodie(hoodie)}
-                className="group cursor-pointer relative flex flex-col items-center justify-center p-3 transition-all duration-500 text-left w-full bg-transparent border-0 focus:outline-none"
+                className="group cursor-pointer flex flex-col items-center p-2 transition-colors duration-200 text-left w-full bg-transparent border-0 rounded-2xl"
                 aria-label={`Inspect ${hoodie.name}`}
               >
-                <div className="w-full aspect-square relative flex items-center justify-center">
-                  <div className="w-full h-full flex items-center justify-center">
-                    <HoodieMediaPreview
-                      hoodie={hoodie}
-                      view="back"
-                      size="92%"
-                      showBacklight={true}
-                      imgClassName="transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
-                    />
-                  </div>
-
-                  <div className="absolute top-2.5 left-2.5 z-10 flex flex-col gap-1 items-start pointer-events-none">
-                    <span className="text-[9px] font-mono tracking-wider uppercase px-2 py-0.5 rounded-full border border-[var(--border-subtle)] text-[var(--text-primary)] bg-[var(--bg-canvas)]/85 backdrop-blur-sm font-semibold">
-                      {hoodie.silhouette || 'OVERSIZED'}
-                    </span>
-                    {hoodie.hasFrontDesign && (
-                      <span className="text-[8px] font-mono tracking-wider uppercase px-1.5 py-0.5 rounded-full border border-[var(--border-hairline)] text-[var(--text-secondary)] bg-[var(--bg-canvas)]/85 backdrop-blur-sm">
-                        FRONT + BACK
-                      </span>
-                    )}
-                  </div>
+                <div className="w-full aspect-square relative flex items-center justify-center overflow-hidden rounded-2xl">
+                  <HoodieMediaPreview
+                    hoodie={hoodie}
+                    view="back"
+                    size="92%"
+                    showBacklight={true}
+                    imgClassName="transition-opacity duration-300 group-hover:opacity-95"
+                  />
                 </div>
 
                 <div className="mt-4 text-center space-y-1 w-full">
                   <div className="text-[10px] font-mono tracking-widest text-[var(--text-muted)] uppercase">
-                    {hoodie.series}
+                    {hoodie.series} · {(hoodie.silhouette || 'OVERSIZED').toUpperCase()}
+                    {hoodie.hasFrontDesign ? ' · + FRONT' : ''}
                   </div>
                   <h4 className="text-xs font-mono font-bold text-[var(--text-primary)] uppercase truncate">
                     {hoodie.name}

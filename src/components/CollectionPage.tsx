@@ -28,7 +28,7 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({ onSelectHoodie }
                   view="back"
                   size="94%"
                   showBacklight={true}
-                  imgClassName="transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+                  imgClassName="transition-opacity duration-300 group-hover:opacity-95"
                 />
               </div>
             </div>
